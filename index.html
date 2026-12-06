@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portion Prep Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE upbeat healthy-meal brand: short imperative lines, photo-led, rounded and clean (Calo-like)
+   IDEA the dumbbell prep board as the product hero; every recipe as a balanced plate
+   PICTURE hero render + a live board that fills as you build your own box
+   COLOUR white ground, fresh green CTA, sage product, carrot accent, mint soft panels
+   TYPE Plus Jakarta Sans 800 display + 400/600 text
+   LAYOUT nav, hero split, build-your-box (options + sticky board), recipe plate cards, fun facts, steps, gala, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1510);--ink:light-dark(#152018,#ecf2e8);--soft:light-dark(#5d6a60,#a7b4a8);--mint:light-dark(#eef6ea,#18221a);--line:light-dark(#dfe8db,#2a362b);--green:light-dark(#1f9d55,#3cc274);--onG:#ffffff;--sage:#a8b87f;--carrot:light-dark(#e8722c,#f39a5a);--card:light-dark(#ffffff,#141d15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--green);color:var(--onG);font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.h2{font-size:clamp(28px,4vw,44px)}
+.kick{color:var(--soft);font-size:17px;max-width:62ch;margin:10px 0 0}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600;color:var(--carrot);font-size:22px;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><radialGradient id="bll" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs></svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px))}
+.nav .wrap{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 10px;white-space:nowrap;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;padding:6px 12px;min-height:36px;font-weight:800;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:820px){.links{display:none}.lang{margin-left:auto}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="0" y="0" width="11" height="22" rx="5" fill="#a8b87f"/><rect x="23" y="0" width="11" height="22" rx="5" fill="#a8b87f"/><rect x="9" y="5" width="16" height="12" rx="3" fill="#a8b87f"/><rect x="3" y="3" width="5" height="7" rx="1.5" fill="#cfd5d9"/><rect x="3" y="12" width="5" height="7" rx="1.5" fill="#cfd5d9"/><rect x="26" y="3" width="5" height="16" rx="1.5" fill="#cfd5d9"/></svg>Portion Prep Board</a>
+    <div class="links"><a href="#build" data-t="nBuild">Build your box</a><a href="#recipes" data-t="nRec">Recipes</a><a href="#week" data-t="nWeek">My week</a><a href="#facts" data-t="nFacts">Good to know</a><a href="#faq" data-t="nFaq">FAQ</a><a href="#gala" data-t="nGala">Gala</a></div>
+    <div class="lang" role="group" aria-label="Language"><button id="l-en" data-lang="en">EN</button><button id="l-zh" data-lang="zh">中文</button></div>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{background:var(--mint);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.tag b{color:var(--green)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.shot{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/2;max-width:100%;background:var(--mint)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot small{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.88);color:#333;border-radius:999px;padding:3px 10px;font-size:12px}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1 data-t="h1">A prep board that measures your portions for you</h1>
+      <p class="kick" data-t="lead">A reusable prep board for beginner home cooks. Fill each box to the line and your plate is a quarter wholegrains, a quarter protein and half vegetables. No scale, no maths.</p>
+      <div class="tags"><span class="tag"><b>200 / 200 / 400 mL</b> <span data-t="tg1">boxes</span></span><span class="tag"><b>1–5 mL</b> <span data-t="tg2">sauce cups</span></span><span class="tag"><b id="nRec">12</b> <span data-t="tg4">recipes</span></span></div>
+      <div class="cta"><a class="btn" href="#build" data-t="ctaBuild">Build your box</a><a class="btn ghost" href="#recipes" data-t="ctaRec">See recipes</a></div>
+    </div>
+    <figure class="shot" style="margin:0"><img src="hero.jpg" alt="The dumbbell-shaped prep board with rice, chicken and vegetables in its boxes" width="1400" height="933"><small data-t="aiLbl">AI concept render</small></figure>
+  </div>
+</header>
+
+<style>
+.buildbg{background:var(--mint)}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+.step{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
+.step h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;flex:none}
+.step h3 em{font-style:normal;font-weight:600;font-size:13px;color:var(--soft);margin-left:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 6px 9px;display:grid;justify-items:center;gap:4px;min-height:44px;font-size:13px;font-weight:600;line-height:1.2;text-align:center}
+.opt[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.opt svg{width:48px;height:48px}
+.sauce{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.sauce:first-of-type{border-top:0}
+.salt-tag{display:block;font-size:12px;color:var(--carrot);font-weight:700}
+.hint{margin:8px 0;color:var(--soft);font-size:13px}
+.schips{display:flex;flex-wrap:wrap;gap:6px}
+.schip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px;font-size:13px;font-weight:600}
+.schip[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.schip:disabled{opacity:.45;cursor:not-allowed}
+.schip .dot{width:12px;height:12px;border-radius:50%}
+.sauce label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.sauce label span.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.sauce small{color:var(--soft);font-weight:600}
+.stp{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.stp button{border:0;background:transparent;width:40px;height:40px;font-weight:800;font-size:18px}
+.stp output{min-width:50px;text-align:center;font-weight:800;white-space:nowrap}
+.panel{position:sticky;top:84px;background:var(--card);border-radius:24px;padding:16px}
+.panel svg.board{display:block;width:100%;height:auto}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sum div{background:var(--mint);border-radius:14px;padding:8px 10px}
+.sum b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.sum span{font-weight:800;font-size:14px}
+.meter{margin-top:12px}
+.meter .bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .5s}
+.meter p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.howto{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.howto h3{font-size:17px;margin-bottom:6px}
+.howto ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:15px}
+.match{margin-top:10px;font-size:15px;font-weight:600}
+.match a{color:var(--green)}
+.note{color:var(--soft);font-size:13px;margin:10px 0 0}
+@media (max-width:900px){.build{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+</style>
+<section class="band buildbg" id="build">
+  <div class="wrap">
+    <h2 class="h2" data-t="bT">Build your box</h2>
+    <p class="kick" data-t="bP">Pick what you have in the fridge. The board shows how much of each to use, and how to cook it.</p>
+    <div class="build">
+      <div>
+        <div class="step"><h3><i>1</i><span data-t="b1">Carbs</span><em>200 mL</em></h3><div class="opts" id="o-c"></div></div>
+        <div class="step"><h3><i>2</i><span data-t="b2">Protein</span><em>200 mL</em></h3><div class="opts" id="o-p"></div></div>
+        <div class="step"><h3><i>3</i><span data-t="b3">Vegetables</span><em data-t="b3e">400 mL · pick 1–2</em></h3><div class="opts" id="o-v"></div></div>
+        <div class="step"><h3><i>4</i><span data-t="b4">Sauce cups</span><em data-t="b4e">3 cups · 1–5 mL each</em></h3><div id="o-s"></div></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="hand" style="margin:0 0 4px" data-t="bHand">fill each box up to the dashed line ↓</p>
+        <svg class="board" id="board" viewBox="0 0 640 344" role="img" aria-label="Your box on the prep board"></svg>
+        <div class="sum" id="sum"></div>
+        <div class="meter"><div class="bar"><i id="mBar"></i></div><p id="mTxt"></p></div>
+        <div class="howto"><h3 id="hT"></h3><ol id="hS"></ol><p class="match" id="match"></p><button class="btn" id="addB" style="margin-top:10px" data-t="addWeek">Add to my week</button></div>
+        <p class="note" data-t="bNote">Times are a guide. Always cook meat, fish and eggs until done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ftabs button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;font-size:14px}
+.ftabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.rc{text-decoration:none;color:inherit;border:0;background:var(--mint);border-radius:24px;padding:16px;text-align:left;display:grid;gap:10px;align-content:start}
+.rc:hover{transform:translateY(-2px);transition:transform .2s}
+.rc svg{width:100%;height:auto;display:block}
+.rc h3{font-size:19px}
+.rc .m{display:flex;flex-wrap:wrap;gap:6px}
+.rc .m span{background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.split{display:flex;height:8px;border-radius:999px;overflow:hidden}
+.split i{display:block}
+.lgd{display:flex;gap:10px;font-size:12px;color:var(--soft);font-weight:600}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="recipes">
+  <div class="wrap">
+    <h2 class="h2" data-t="rT">Twelve plates, zero scales</h2>
+    <p class="kick" data-t="rP">Every recipe follows the same box sizes. Tap a plate for what goes in each box and how to cook it.</p>
+    <div class="ftabs" id="ftabs" role="group" aria-label="Cooking method"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,11,.5);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);border-radius:26px;max-width:920px;width:100%;max-height:min(92svh,900px);overflow:auto;padding:clamp(18px,3vw,30px);position:relative}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);font-size:22px;font-weight:800}
+.dh{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding-right:44px}
+.dh h2{font-size:clamp(24px,3.4vw,34px)}
+.dh p{margin:6px 0 0;color:var(--soft);font-weight:600}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.dg h3{font-size:17px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;background:var(--mint);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.row b{font-size:16px;white-space:nowrap}
+.row b small{display:block;font-size:12px;color:var(--soft)}
+.row div span{display:block;color:var(--soft);font-size:14px}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cup{border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:13px;color:var(--soft)}
+.cup b{display:block;color:var(--ink);font-size:18px;white-space:nowrap}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px}
+.ex{color:var(--soft);font-size:14px;margin:10px 0 0}
+@media (max-width:700px){.dg{grid-template-columns:minmax(0,1fr)}.dh{grid-template-columns:90px minmax(0,1fr)}}
+</style>
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <button class="x" id="x" aria-label="Close">×</button>
+    <div class="dh"><div id="d-plate"></div><div><h2 id="d-name"></h2><p id="d-meta"></p></div></div>
+    <div class="dg">
+      <div><h3 data-t="inbox">What goes in each box</h3><div id="d-boxes"></div><h3 style="margin-top:14px" data-t="cupsT">Sauce cups</h3><div class="cups" id="d-cups"></div><p class="ex" id="d-extra"></p><button class="btn" id="addR" style="margin-top:14px" data-t="addWeek">Add to my week</button></div>
+      <div><h3 data-t="stepsT">Cook it</h3><ol class="steps" id="d-steps"></ol></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.week{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);margin-top:24px;align-items:start}
+.wcard{background:var(--mint);border-radius:24px;padding:18px}
+.wcard h3{font-size:19px;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.wcard h3 small{font-size:13px;color:var(--soft);font-weight:600}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:28px minmax(0,1fr) 40px;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 8px 8px 12px}
+.plan li b{color:var(--green)}
+.plan li span small{display:block;color:var(--soft);font-size:13px}
+.rm{width:40px;height:40px;border-radius:50%;border:0;background:var(--mint);font-size:18px;font-weight:800}
+.empty{color:var(--soft);margin:0}
+.shop h4{margin:14px 0 6px;font-size:14px;color:var(--soft);font-weight:800}
+.shop h4:first-child{margin-top:0}
+.shop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.shop li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:5px 0}
+.shop li b{white-space:nowrap}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#copyBox{width:100%;min-height:140px;margin-top:10px;font:14px/1.5 inherit;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+@media (max-width:820px){.week{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="week">
+  <div class="wrap">
+    <h2 class="h2" data-t="wT">Plan your week, shop once</h2>
+    <p class="kick" data-t="wP">Add recipes or your own boxes. The shopping list adds up how many boxes of each food you need.</p>
+    <div class="week">
+      <div class="wcard"><h3><span data-t="wPlan">My meals</span><small id="wCount"></small></h3><ol class="plan" id="plan"></ol></div>
+      <div class="wcard shop"><h3 data-t="wShop">Shopping list</h3><div id="shop"></div>
+        <div class="wbtns"><button class="btn" id="copy" data-t="wCopy">Copy list</button><button class="btn ghost" id="clear" data-t="wClear">Clear week</button></div>
+        <textarea id="copyBox" hidden readonly aria-label="Shopping list text"></textarea>
+        <p class="note" data-t="wNote">Your week is saved only in this browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.factbg{background:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.fact{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}
+.fact b{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1;color:var(--green);white-space:nowrap}
+.fact:nth-child(2) b{color:var(--carrot)}
+.fact h3{font-size:17px}
+.fact p{margin:0;color:var(--soft);font-size:15px}
+.salty{margin-top:28px;background:var(--mint);border-radius:22px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.salty h3{font-size:22px}
+.salty p{margin:6px 0 0;color:var(--soft)}
+.tbs{display:flex;align-items:flex-end;gap:6px;height:90px;margin:4px 0 10px}
+.tbs i{display:block;width:34px;height:var(--h);border-radius:10px 10px 4px 4px;background:var(--carrot);opacity:.9}
+.tbs i.off{background:var(--line)}
+input[type=range]{width:100%;accent-color:var(--green);height:44px}
+.sbar{position:relative;height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.sbar i{position:absolute;inset:0 auto 0 0;background:var(--carrot);border-radius:999px;transition:width .3s}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);text-decoration:none}
+.sread{font-weight:800;font-size:18px;margin-top:8px}
+.src{margin-top:16px;font-size:13px;color:var(--soft)}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.salty{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:440px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band factbg" id="facts">
+  <div class="wrap">
+    <h2 class="h2" data-t="fT">Your plate, decoded</h2>
+    <p class="kick" data-t="fP">Four numbers behind the board, from Singapore's own healthy-eating guides.</p>
+    <div class="facts">
+      <div class="fact"><b>½</b><h3 data-t="f1h">Half is veg</h3><p data-t="f1p">My Healthy Plate fills half the plate with vegetables and fruit. That is why the veg box is twice as big as the other two.</p></div>
+      <div class="fact"><b>2.5–3×</b><h3 data-t="f2h">Rice grows</h3><p data-t="f2p">Uncooked rice swells to about 2.5–3 times its volume. Fill the carb box with cooked rice, not raw.</p></div>
+      <div class="fact"><b>3,620</b><h3 data-t="f3h">mg of sodium a day</h3><p data-t="f3p">What Singapore residents eat on average, almost double the 2,000 mg limit (about one teaspoon of salt).</p></div>
+      <div class="fact"><b>5 mL</b><h3 data-t="f4h">One cup of oil</h3><p data-t="f4p">Pick a healthier oil such as canola, olive or soybean, and let one cup be enough for the whole dish.</p></div>
+    </div>
+    <div class="salty">
+      <div><h3 data-t="sT">How salty is "a little sauce"?</h3><p data-t="sP">Slide to the amount of soy, oyster or fish sauce you usually pour. Each tablespoon adds roughly 500 mg of sodium.</p></div>
+      <div>
+        <div class="tbs" id="tbs" aria-hidden="true"></div>
+        <label for="sl" class="sr" style="position:absolute;left:-9999px">Tablespoons of sauce</label>
+        <input type="range" id="sl" min="0" max="5" step="0.5" value="2">
+        <div class="sbar"><i id="sI"></i><u style="left:100%" id="sU"></u></div>
+        <p class="sread" id="sR"></p>
+      </div>
+    </div>
+    <p class="src"><span data-t="srcL">Sources:</span> <a href="https://www.healthhub.sg/programmes/my-healthy-plate" target="_blank" rel="noopener">HealthHub, My Healthy Plate</a> · <a href="https://www.hpb.gov.sg/healthy-living/food-beverage/sodium-reduction-pledge" target="_blank" rel="noopener">HPB, Sodium Reduction Pledge</a> · <a href="https://www.healthhub.sg/programmes/nutrition-hub/eat-more" target="_blank" rel="noopener">HealthHub, healthier oils</a> · <span data-t="srcN">HealthHub sodium campaign (about 500 mg per tablespoon of sauce)</span></p>
+  </div>
+</section>
+
+<style>
+.reuse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:24px;align-items:center}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vs div{border-radius:22px;padding:18px}
+.vs .old{background:var(--mint)}
+.vs .new{background:var(--green);color:#fff}
+.vs b{display:block;font-size:clamp(34px,4.4vw,48px);line-height:1;font-weight:800}
+.vs p{margin:6px 0 0;font-size:15px}
+.vs .old p{color:var(--soft)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.pts li svg{width:40px;height:40px}
+.pts h3{font-size:17px}
+.pts p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.strip figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+@media (max-width:820px){.reuse{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.strip{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reuse">
+  <div class="wrap">
+    <h2 class="h2" data-t="uT">Reusable, not disposable</h2>
+    <p class="kick" data-t="uP">Our first prototype was a printed baking-paper sheet. Testers found it easy to follow, but it went in the bin after every meal. So we rebuilt it as one board that lasts.</p>
+    <div class="reuse">
+      <div class="vs">
+        <div class="old"><b>365</b><p data-t="u1">printed sheets a year with our first idea, if you cook one meal a day</p></div>
+        <div class="new"><b>1</b><p data-t="u2">board, washed and used again, every day</p></div>
+      </div>
+      <ul class="pts">
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="5" fill="#cfd5d9"/><rect x="10" y="14" width="20" height="14" rx="3" fill="#e9ecee"/></svg><div><h3 data-t="p1h">Steel that lasts</h3><p data-t="p1p">The food boxes and cups are standard stainless steel: no coating or ink touches your food.</p></div></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#a8b87f"/><path d="M13 20h14M20 13v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div><h3 data-t="p2h">Only one custom part</h3><p data-t="p2p">Boxes, board and cups are off-the-shelf, so a lost or broken one is easy to replace. Only the base is made by us.</p></div></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26c6 6 18 6 24 0" stroke="#1f9d55" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="14" r="7" fill="#1f9d55"/></svg><div><h3 data-t="p3h">Easy to keep clean</h3><p data-t="p3p">Shallow 1.5–2 mm grooves and an overhanging edge, so water runs off instead of collecting in corners.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.three div{border-top:3px solid var(--green);padding-top:14px}
+.three b{display:block;font-size:44px;font-weight:800;line-height:1;color:var(--green)}
+.three h3{font-size:19px;margin:8px 0 4px}
+.three p{margin:0;color:var(--soft)}
+@media (max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="h2" data-t="hwT">Balanced in 3 simple steps</h2>
+    <div class="three">
+      <div><b>1</b><h3 data-t="h1h">Chop on the board</h3><p data-t="h1p">The cutting board sits in the middle, the boxes right beside it.</p></div>
+      <div><b>2</b><h3 data-t="h2h">Fill to the line</h3><p data-t="h2p">Carbs, protein and vegetables each go into their own box, sauces into the 1–5 mL cups.</p></div>
+      <div><b>3</b><h3 data-t="h3h">Cook any way</h3><p data-t="h3p">Wok, steamer, pot or air fryer. Then wash the steel boxes and wipe the board.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faqg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:24px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;font-weight:800;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--green);flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.fb{background:var(--mint);border-radius:24px;padding:20px;position:sticky;top:84px}
+.fb h3{font-size:22px}
+.fb p{color:var(--soft);margin:8px 0 14px}
+.fb ul{margin:0 0 16px;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:4px}
+@media (max-width:820px){.faqg{grid-template-columns:minmax(0,1fr)}.fb{position:static}}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 class="h2" data-t="qT">Questions people ask</h2>
+    <div class="faqg">
+      <div id="faqList"></div>
+      <aside class="fb">
+        <h3 data-t="fbT">Tried it? Tell us.</h3>
+        <p data-t="fbP">We are students still improving the board. Two minutes of feedback shapes the next version.</p>
+        <ul><li data-t="fb1">What did you like?</li><li data-t="fb2">What would stop you using it every day?</li><li data-t="fb3">What would you pay for a set?</li></ul>
+        <div id="fbBtn"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.galabg{background:var(--green);color:#fff}
+.gala{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.gala h2{font-size:clamp(28px,4vw,44px)}
+.gala p{margin:8px 0 0;opacity:.92}
+.gala .when{font-weight:800;font-size:20px;white-space:nowrap}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gbtns .btn{background:#fff;color:#14532d}
+.gbtns .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{color:var(--soft);font-size:14px}
+footer p{margin:4px 0;max-width:85ch}
+@media (max-width:760px){.gala{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band galabg" id="gala">
+  <div class="wrap gala">
+    <div><h2 data-t="gT">Try it in person</h2><p class="when" data-t="gD">Fri 11 Dec 2026, 6–10 pm</p><p data-t="gW">MIDB Final Exhibition and Sales Gala, Campus Centre Level 2, SUTD (outside the canteen)</p></div>
+    <div><p data-t="gP">Watch our story, follow the team, or reserve a set.</p><div class="gbtns" id="gbtns"></div></div>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap">
+    <p data-t="ft1">Portion Prep Board is a student venture by Team Fat Killer (Team 6), SUTD 01.505 Innovation by Design, MSc in Sustainable Product Design, 2026.</p>
+    <p data-t="ft2">The 1:1:2 layout follows the Health Promotion Board's My Healthy Plate; the 200 / 200 / 400 mL volumes are our design targets. A portion guide for everyday cooking, not medical or dietary advice. Sodium figures are estimates.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---- Fill in when ready; empty links stay hidden ---- */
+const LINKS = { video:"", linkedin:"", preorder:"", social:"", feedback:"" };
+
+const R = [
+  {id:"chicken",m:"wok",min:15,method:{en:"Wok or pan",zh:"炒锅"},
+   name:{en:"Garlic chicken & broccoli",zh:"蒜香鸡胸西兰花"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"Chicken breast, bite-size",zh:"鸡胸肉，切小块"},ph:{en:"raw, loosely packed",zh:"生的，不用压实"},pc:"#f1b8a8",
+   v:{en:"Broccoli + carrot",zh:"西兰花 + 胡萝卜"},vh:{en:"small florets, thin slices",zh:"小朵、切薄片"},vc:"#6fa64a",
+   cups:[["Oil","油",5,"#e2b33a"],["Light soy","生抽",5,"#4a2a18"],["Oyster sauce","蚝油",5,"#6b3f22"]],
+   extra:{en:"Also: 2 garlic cloves, 2 tbsp water.",zh:"另备：蒜 2 瓣、清水 2 汤匙。"},
+   steps:{en:["Heat the oil, fry the chopped garlic for 30 seconds.","Add the chicken. Stir-fry 4–5 minutes until no pink is left.","Add broccoli, carrot and 2 tbsp water. Cover for 3 minutes.","Add light soy and oyster sauce, toss well.","Serve over the rice."],
+          zh:["热油，蒜末炒 30 秒出香味。","下鸡肉，翻炒 4–5 分钟到完全不见粉色。","加西兰花、胡萝卜和 2 汤匙水，盖盖焖 3 分钟。","加生抽和蚝油，翻匀。","盖在米饭上即可。"]}},
+  {id:"tofu",m:"air",min:20,method:{en:"Air fryer",zh:"空气炸锅"},
+   name:{en:"Air-fryer tofu & sweet potato",zh:"空气炸锅豆腐红薯"},
+   c:{en:"Sweet potato cubes",zh:"红薯丁"},ch:{en:"raw, 1.5 cm cubes",zh:"生的，1.5 cm 小块"},cc:"#e9944a",
+   p:{en:"Firm tofu cubes",zh:"老豆腐块"},ph:{en:"pat dry first",zh:"先吸干水"},pc:"#efe3c4",
+   v:{en:"Capsicum + zucchini",zh:"彩椒 + 西葫芦"},vh:{en:"bite-size pieces",zh:"切小块"},vc:"#c9a63a",
+   cups:[["Oil","油",5,"#e2b33a"],["Light soy","生抽",5,"#4a2a18"],["Chilli flakes","辣椒碎",1,"#b8361f"]],
+   extra:{en:"Air fryers vary: check the sweet potato is soft before eating.",zh:"不同空气炸锅火力不同，吃之前确认红薯已经软了。"},
+   steps:{en:["Toss sweet potato, tofu and vegetables with the oil and light soy.","Spread in the air-fryer basket in one layer.","Cook at about 200°C for 15 minutes, shaking halfway.","A fork should slide easily into the sweet potato.","Sprinkle chilli flakes and serve."],
+          zh:["红薯、豆腐、蔬菜加油和生抽拌匀。","平铺在空气炸锅篮里，不要叠太厚。","约 200°C 烤 15 分钟，中途翻一次。","叉子能轻松插进红薯就熟了。","撒辣椒碎，开吃。"]}},
+  {id:"prawn",m:"wok",min:12,method:{en:"Wok or pan",zh:"炒锅"},
+   name:{en:"Prawn & kailan rice bowl",zh:"虾仁芥兰盖饭"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"Peeled prawns",zh:"虾仁"},ph:{en:"raw, deveined",zh:"生的，去虾线"},pc:"#f2a28a",
+   v:{en:"Kailan",zh:"芥兰"},vh:{en:"cut into 5 cm lengths",zh:"切 5 cm 段"},vc:"#4f8a3c",
+   cups:[["Oil","油",5,"#e2b33a"],["Oyster sauce","蚝油",5,"#6b3f22"],["Light soy","生抽",3,"#4a2a18"]],
+   extra:{en:"Also: 2 slices of ginger.",zh:"另备：姜 2 片。"},
+   steps:{en:["Heat the oil with the ginger.","Add the kailan stems first, then the leaves; stir-fry 2 minutes.","Add the prawns. Cook 2–3 minutes until they turn pink and curl.","Add oyster sauce and light soy, toss for 30 seconds.","Spoon over the rice."],
+          zh:["热油下姜片。","先下芥兰梗，再下叶子，炒 2 分钟。","下虾仁，炒 2–3 分钟到变红卷起。","加蚝油和生抽，翻炒 30 秒。","盛在米饭上。"]}},
+  {id:"fish",m:"steam",min:15,method:{en:"Steamer",zh:"蒸锅"},
+   name:{en:"Ginger steamed fish & greens",zh:"姜丝蒸鱼配青菜"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"White fish fillet, cubed",zh:"白肉鱼柳，切块"},ph:{en:"e.g. barramundi or dory",zh:"如金目鲈、巴沙鱼"},pc:"#f4ece0",
+   v:{en:"Bok choy + mushrooms",zh:"小白菜 + 香菇"},vh:{en:"halved, sliced",zh:"对半切、切片"},vc:"#7fb05a",
+   cups:[["Light soy","生抽",5,"#4a2a18"],["Sesame oil","香油",2,"#c98a2a"],null],
+   extra:{en:"Also: a thumb of ginger, cut into strips.",zh:"另备：姜一小块，切丝。"},
+   steps:{en:["Put the fish on a plate and top with ginger strips.","Steam 8–10 minutes, until the fish is white all through and flakes easily.","Meanwhile, blanch bok choy and mushrooms for 2 minutes.","Drizzle light soy and sesame oil over the fish.","Serve with the rice and greens."],
+          zh:["鱼块放盘里，铺上姜丝。","大火蒸 8–10 分钟，鱼肉全白、一拨就散。","同时把小白菜和香菇焯水 2 分钟。","鱼上淋生抽和香油。","配米饭和青菜一起吃。"]}},
+  {id:"pork",m:"wok",min:15,method:{en:"Wok or pan",zh:"炒锅"},
+   name:{en:"Lean pork & long beans",zh:"肉末炒豆角"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"Lean pork mince",zh:"瘦猪肉末"},ph:{en:"raw",zh:"生的"},pc:"#d98f86",
+   v:{en:"Long beans",zh:"豆角"},vh:{en:"cut into 1 cm pieces",zh:"切 1 cm 小段"},vc:"#5f9a3f",
+   cups:[["Oil","油",5,"#e2b33a"],["Light soy","生抽",5,"#4a2a18"],["Dark soy","老抽",2,"#2a1608"]],
+   extra:{en:"Also: 1 garlic clove.",zh:"另备：蒜 1 瓣。"},
+   steps:{en:["Heat the oil, fry the garlic briefly.","Add the pork. Break it up and cook until no pink is left.","Add the long beans and 2 tbsp water. Stir-fry 5–6 minutes until tender.","Add light and dark soy, toss well.","Serve with the rice."],
+          zh:["热油，下蒜末炒香。","下肉末炒散，炒到完全不见粉色。","下豆角和 2 汤匙水，炒 5–6 分钟到变软。","加生抽和老抽翻匀。","配米饭。"]}},
+  {id:"tomato-egg",m:"wok",min:15,method:{en:"Wok or pan",zh:"炒锅"},
+   name:{en:"Tomato egg & tofu",zh:"番茄炒蛋配豆腐"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"3 eggs, beaten, + firm tofu cubes",zh:"鸡蛋 3 个打散 + 老豆腐丁"},ph:{en:"eggs first, top up with tofu to the line",zh:"先倒蛋液，再加豆腐到线"},pc:"#f3d36b",
+   v:{en:"Tomatoes + spring onion",zh:"番茄 + 葱"},vh:{en:"tomato wedges, spring onion in 3 cm lengths",zh:"番茄切块，葱切 3 cm 段"},vc:"#d9533b",
+   cups:[["Oil","油",5,"#e2b33a"],["Light soy","生抽",3,"#4a2a18"],["Water","清水",5,"#bfe0ef"]],
+   extra:{en:"Ripe tomatoes give their own juice, so no ketchup or sugar is needed.",zh:"番茄熟透会自己出汁，不用加番茄酱或糖。"},
+   steps:{en:["Heat half the oil. Pour in the eggs, stir gently and take them out while still soft.","Add the rest of the oil, then the tomatoes. Cook 3 minutes until they soften and release juice.","Add the tofu and water, simmer 2 minutes.","Return the eggs, add light soy and the spring onion, toss once.","Serve over the rice."],
+          zh:["热一半的油，倒入蛋液轻轻推炒，半凝固时盛出。","加剩下的油，下番茄炒 3 分钟到出汁变软。","下豆腐和清水，小火煮 2 分钟。","倒回鸡蛋，加生抽和葱段，翻一下即可。","盖在米饭上。"]}},
+  {id:"pasta",m:"wok",min:20,method:{en:"Pot + pan",zh:"煮锅 + 平底锅"},
+   name:{en:"Wholemeal chicken pasta",zh:"全麦鸡肉意面"},
+   c:{en:"Cooked wholemeal pasta",zh:"熟全麦意面"},ch:{en:"short pasta like penne, loosely packed",zh:"用笔管面等短面，不用压实"},cc:"#c99a5b",
+   p:{en:"Chicken breast strips",zh:"鸡胸肉条"},ph:{en:"raw",zh:"生的"},pc:"#f1b8a8",
+   v:{en:"Spinach + cherry tomatoes + mushrooms",zh:"菠菜 + 小番茄 + 蘑菇"},vh:{en:"halve the tomatoes, slice the mushrooms",zh:"小番茄对半切，蘑菇切片"},vc:"#3f8a3a",
+   cups:[["Olive oil","橄榄油",5,"#c9b23a"],["Lemon juice","柠檬汁",5,"#f3e27a"],["Chilli flakes","辣椒碎",1,"#b8361f"]],
+   extra:{en:"Also: 2 garlic cloves. Cook the pasta without salt; the lemon and garlic carry the flavour.",zh:"另备：蒜 2 瓣。煮面不用加盐，靠柠檬和蒜提味。"},
+   steps:{en:["Boil the pasta as the pack says, drain, and measure it into the carb box.","Heat the olive oil, fry sliced garlic and the chicken 5–6 minutes until no pink is left.","Add mushrooms for 2 minutes, then cherry tomatoes and spinach until the spinach wilts.","Add the pasta, lemon juice and chilli flakes, toss to coat.","Serve straight away."],
+          zh:["按包装说明煮面，沥干后装进主食盒量好。","热橄榄油，下蒜片和鸡肉炒 5–6 分钟到不见粉色。","加蘑菇炒 2 分钟，再加小番茄和菠菜炒到菠菜变软。","倒入意面，加柠檬汁和辣椒碎拌匀。","马上吃。"]}},
+  {id:"salmon",m:"air",min:20,method:{en:"Air fryer",zh:"空气炸锅"},
+   name:{en:"Air-fryer salmon & potatoes",zh:"空气炸锅三文鱼土豆"},
+   c:{en:"Baby potato cubes",zh:"小土豆丁"},ch:{en:"raw, 2 cm cubes, skin on",zh:"生的，2 cm 块，带皮"},cc:"#e7c98a",
+   p:{en:"Salmon fillet cubes",zh:"三文鱼块"},ph:{en:"raw, 3 cm cubes",zh:"生的，3 cm 块"},pc:"#f08a5d",
+   v:{en:"Broccoli + cherry tomatoes",zh:"西兰花 + 小番茄"},vh:{en:"small florets, whole tomatoes",zh:"切小朵，小番茄整颗"},vc:"#5f9a3f",
+   cups:[["Olive oil","橄榄油",5,"#c9b23a"],["Lemon juice","柠檬汁",5,"#f3e27a"],["Light soy","生抽",3,"#4a2a18"]],
+   extra:{en:"Potatoes go in first because they take longer than the fish.",zh:"土豆比鱼熟得慢，所以先放。"},
+   steps:{en:["Toss the potatoes with half the oil. Air-fry at about 200°C for 10 minutes.","Toss salmon, broccoli and tomatoes with the rest of the oil and the light soy.","Add them to the basket and cook another 8–10 minutes.","The salmon is done when it flakes easily; a fork slides into the potatoes.","Squeeze over the lemon juice and serve."],
+          zh:["土豆加一半的油拌匀，约 200°C 先烤 10 分钟。","三文鱼、西兰花、小番茄加剩下的油和生抽拌匀。","放进炸篮，再烤 8–10 分钟。","鱼肉一拨就散、叉子能插进土豆就熟了。","淋上柠檬汁即可。"]}},
+  {id:"beef",m:"wok",min:15,method:{en:"Wok or pan",zh:"炒锅"},
+   name:{en:"Black pepper beef & capsicum",zh:"黑椒牛肉炒彩椒"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"Lean beef strips",zh:"瘦牛肉条"},ph:{en:"raw, cut across the grain",zh:"生的，逆纹切"},pc:"#b5544a",
+   v:{en:"Capsicum + onion",zh:"彩椒 + 洋葱"},vh:{en:"strips",zh:"切条"},vc:"#e0a52f",
+   cups:[["Oil","油",5,"#e2b33a"],["Oyster sauce","蚝油",5,"#6b3f22"],["Black pepper","黑胡椒碎",2,"#3a3a3a"]],
+   extra:{en:"Lean cuts such as topside or sirloin with fat trimmed keep saturated fat lower.",zh:"选里脊、牛霖等瘦部位并去掉肥边，饱和脂肪更少。"},
+   steps:{en:["Heat the oil until very hot.","Add the beef in one layer. Sear 1 minute, then stir-fry 1 more minute and take it out.","Stir-fry onion and capsicum 3 minutes.","Return the beef, add oyster sauce and black pepper, toss 30 seconds.","Serve over the rice."],
+          zh:["大火把油烧热。","牛肉平铺下锅，先煎 1 分钟再翻炒 1 分钟，盛出。","下洋葱和彩椒炒 3 分钟。","倒回牛肉，加蚝油和黑胡椒碎，翻炒 30 秒。","盖在米饭上。"]}},
+  {id:"soba",m:"pot",min:20,method:{en:"Pot, served cold",zh:"煮锅，凉吃"},
+   name:{en:"Sesame soba with chicken",zh:"芝麻荞麦面配鸡丝"},
+   c:{en:"Cooked soba noodles",zh:"熟荞麦面"},ch:{en:"rinsed cold, loosely packed",zh:"过冷水，不用压实"},cc:"#9c8466",
+   p:{en:"Chicken breast",zh:"鸡胸肉"},ph:{en:"raw, whole piece",zh:"生的，整块"},pc:"#f1b8a8",
+   v:{en:"Cucumber + carrot + lettuce",zh:"黄瓜 + 胡萝卜 + 生菜"},vh:{en:"thin strips",zh:"切细丝"},vc:"#8cc063",
+   cups:[["Light soy","生抽",5,"#4a2a18"],["Black vinegar","黑醋",5,"#2b1a12"],["Sesame oil","香油",2,"#c98a2a"]],
+   extra:{en:"Check that the soba says buckwheat as the first ingredient.",zh:"买荞麦面时看配料表，第一位是荞麦粉的更好。"},
+   steps:{en:["Put the chicken in a pot of cold water, bring to a gentle simmer and cook 12–15 minutes, until the centre is white.","Let it cool, then shred it by hand.","Cook the soba as the pack says and rinse under cold water.","Mix light soy, black vinegar and sesame oil.","Toss noodles, chicken and vegetables with the sauce."],
+          zh:["鸡胸冷水下锅，小火微滚煮 12–15 分钟，到中间全白。","放凉后用手撕成丝。","按包装说明煮荞麦面，过冷水。","生抽、黑醋、香油调成汁。","面、鸡丝、蔬菜加酱汁拌匀。"]}},
+  {id:"fish-soup",m:"pot",min:15,method:{en:"Pot",zh:"煮锅"},
+   name:{en:"Sliced fish bee hoon soup",zh:"鱼片米粉汤"},
+   c:{en:"Wholegrain bee hoon",zh:"全谷物米粉"},ch:{en:"soaked until soft, loosely packed",zh:"泡软后装，不用压实"},cc:"#efe2c9",
+   p:{en:"Sliced white fish",zh:"白肉鱼片"},ph:{en:"e.g. batang or snapper",zh:"如马鲛、红鲷"},pc:"#f4ece0",
+   v:{en:"Napa cabbage + tomato",zh:"大白菜 + 番茄"},vh:{en:"cabbage in strips, tomato in wedges",zh:"白菜切段，番茄切块"},vc:"#b9d48a",
+   cups:[["Light soy","生抽",3,"#4a2a18"],["Fish sauce","鱼露",3,"#8a5a2b"],["Sesame oil","香油",2,"#c98a2a"]],
+   extra:{en:"Also: 500 mL water and 3 slices of ginger. Most of the salt sits in the soup, so drink less of it.",zh:"另备：清水 500 mL、姜 3 片。盐分大多在汤里，汤少喝一点。"},
+   steps:{en:["Boil the water with the ginger, tomato and cabbage for 5 minutes.","Add the bee hoon and cook 1–2 minutes.","Add the fish slices and cook 2 minutes, until they turn white.","Season with light soy and fish sauce, then turn off the heat.","Finish with sesame oil."],
+          zh:["清水加姜片、番茄、白菜煮 5 分钟。","下米粉煮 1–2 分钟。","下鱼片煮 2 分钟到变白。","加生抽和鱼露调味，关火。","淋香油。"]}},
+  {id:"chickpea",m:"pot",min:20,method:{en:"Pot or pan",zh:"煮锅或平底锅"},
+   name:{en:"Chickpea & spinach curry",zh:"鹰嘴豆菠菜咖喱"},
+   c:{en:"Cooked brown rice",zh:"熟糙米饭"},ch:{en:"press lightly to the line",zh:"轻压到线"},cc:"#d8b98a",
+   p:{en:"Canned chickpeas",zh:"罐头鹰嘴豆"},ph:{en:"drained and rinsed",zh:"沥干并冲洗"},pc:"#e3c07a",
+   v:{en:"Spinach + onion + tomato",zh:"菠菜 + 洋葱 + 番茄"},vh:{en:"onion and tomato diced",zh:"洋葱、番茄切丁"},vc:"#3f8a3a",
+   cups:[["Oil","油",5,"#e2b33a"],["Curry powder","咖喱粉",5,"#d39a2a"],["Light soy","生抽",3,"#4a2a18"]],
+   extra:{en:"Also: 100 mL water. Rinsing canned chickpeas washes off some of the salt.",zh:"另备：清水 100 mL。罐头鹰嘴豆冲洗一下能去掉部分盐分。"},
+   steps:{en:["Heat the oil and soften the onion for 3 minutes.","Stir in the curry powder for 30 seconds.","Add tomato, chickpeas and the water. Simmer 8 minutes.","Stir in the spinach until it wilts, then add light soy.","Serve with the rice."],
+          zh:["热油，洋葱炒 3 分钟到变软。","加咖喱粉炒 30 秒出香味。","加番茄、鹰嘴豆和清水，小火煮 8 分钟。","放菠菜拌到变软，加生抽。","配米饭吃。"]}}
+];
+
+
+
+const FAQ = [
+ {q:{en:"Is it accurate?",zh:"准吗？"},a:{en:"It is a portion guide, not a scale. Foods pack differently, so a box of broccoli weighs less than a box of rice. What it gives you is the same balanced split every time: a quarter carbs, a quarter protein, half vegetables.",zh:"它是份量参考，不是秤。不同食物堆起来密度不同，一盒西兰花比一盒米饭轻。它保证的是每次都是同样均衡的比例：四分之一主食、四分之一蛋白质、一半蔬菜。"}},
+ {q:{en:"Raw or cooked rice in the carb box?",zh:"主食盒装生米还是熟饭？"},a:{en:"Cooked. Rice grows to about 2.5–3 times its volume, so a box of raw rice would make two or three meals. Potatoes and sweet potatoes go in raw, cut into cubes.",zh:"熟饭。米煮熟后体积约变成 2.5–3 倍，装一盒生米会煮出两三顿的量。土豆和红薯可以生的切块装。"}},
+ {q:{en:"I eat a lot more. Is it enough?",zh:"我饭量很大，够吃吗？"},a:{en:"The boxes match one regular adult meal. If you are still hungry, add more vegetables first. Athletes and anyone on a special diet should follow their own dietitian's advice.",zh:"盒子对应一个成年人一顿的常规份量。不够的话先多加蔬菜。运动员或有特殊饮食需要的人，请按自己营养师的建议。"}},
+ {q:{en:"Will it help me lose weight?",zh:"能帮我减肥吗？"},a:{en:"It helps you keep portions balanced and stop guessing, which is the habit My Healthy Plate recommends for weight management. It is not medical advice; if you have a health condition, talk to a doctor or dietitian.",zh:"它帮你控制份量、不再凭感觉，这正是 My Healthy Plate 推荐的体重管理习惯。但它不是医疗建议，有健康问题请咨询医生或营养师。"}},
+ {q:{en:"How do I clean it?",zh:"怎么清洗？"},a:{en:"Wash the steel boxes, cups and board like any kitchen container. Wipe the base with a damp cloth. Our current base is 3D printed, so keep it out of the dishwasher and away from the hob.",zh:"钢盒、调料杯和砧板像普通厨具一样洗。底座用湿布擦。目前的底座是 3D 打印的，不要放进洗碗机，也别靠近炉火。"}},
+ {q:{en:"Does it fit a small kitchen?",zh:"小厨房放得下吗？"},a:{en:"It is one station in place of a chopping board and separate bowls. We will list the exact full-size measurements here once the full-size board is finished.",zh:"它把砧板和几只碗合成一个台面。全尺寸版做好后，我们会在这里写上准确尺寸。"}},
+ {q:{en:"What is in a set?",zh:"一套包含什么？"},a:{en:"Three stainless-steel boxes (200, 200 and 400 mL), a cutting board, three 1–5 mL seasoning cups and the dumbbell-shaped base. Price and reservation details will be posted before the gala.",zh:"三个不锈钢盒（200、200、400 mL）、一块砧板、三个 1–5 mL 调料杯和哑铃造型底座。价格和预订方式会在展会前公布。"}}
+];
+const MATCH = {chicken:["brown","chicken"],tofu:["sweetpotato","tofu"],prawn:["brown","prawn"],fish:["brown","fish"],pork:["brown","pork"],"tomato-egg":["brown","egg"],pasta:["pasta","chicken"],salmon:["potato","salmon"],beef:["brown","beef"],soba:["soba","chicken"],"fish-soup":["beehoon","fish"],chickpea:["brown","chickpea"]};
+
+const C = [
+ {id:"brown",en:"Brown rice",zh:"糙米饭",col:"#d8b98a",cooked:1},
+ {id:"pasta",en:"Wholemeal pasta",zh:"全麦意面",col:"#c99a5b",cooked:1},
+ {id:"soba",en:"Soba",zh:"荞麦面",col:"#9c8466",cooked:1},
+ {id:"beehoon",en:"Wholegrain bee hoon",zh:"全谷物米粉",col:"#efe2c9",cooked:1},
+ {id:"sweetpotato",en:"Sweet potato",zh:"红薯",col:"#e9944a",cooked:0},
+ {id:"potato",en:"Baby potato",zh:"小土豆",col:"#e7c98a",cooked:0},
+ {id:"quinoa",en:"Quinoa",zh:"藜麦",col:"#d9c79a",cooked:1},
+ {id:"mixedrice",en:"Mixed-grain rice",zh:"杂粮饭",col:"#8a5a4a",cooked:1},
+ {id:"wmnoodle",en:"Wholemeal noodles",zh:"全麦面条",col:"#c9a26b",cooked:1},
+ {id:"corn",en:"Sweet corn",zh:"玉米粒",col:"#f2cf4a",cooked:1},
+ {id:"pumpkin",en:"Pumpkin",zh:"南瓜",col:"#e98a2a",cooked:0}];
+const P = [
+ {id:"chicken",en:"Chicken breast",zh:"鸡胸肉",col:"#f1b8a8",m:"wok",cue:{en:"no pink is left inside",zh:"里面完全不见粉色"}},
+ {id:"fish",en:"White fish",zh:"白肉鱼",col:"#f4ece0",m:"steam",cue:{en:"it is white all through and flakes easily",zh:"鱼肉全白、一拨就散"}},
+ {id:"salmon",en:"Salmon",zh:"三文鱼",col:"#f08a5d",m:"air",cue:{en:"it flakes easily",zh:"鱼肉一拨就散"}},
+ {id:"prawn",en:"Prawns",zh:"虾仁",col:"#f2a28a",m:"wok",cue:{en:"they turn pink and curl",zh:"变红卷起"}},
+ {id:"beef",en:"Lean beef",zh:"瘦牛肉",col:"#b5544a",m:"wok",cue:{en:"browned on the outside",zh:"表面变褐色"}},
+ {id:"pork",en:"Lean pork mince",zh:"瘦猪肉末",col:"#d98f86",m:"wok",cue:{en:"no pink is left",zh:"完全不见粉色"}},
+ {id:"tofu",en:"Firm tofu",zh:"老豆腐",col:"#efe3c4",m:"air",cue:{en:"the edges turn golden",zh:"边缘金黄"}},
+ {id:"egg",en:"Eggs",zh:"鸡蛋",col:"#f3d36b",m:"wok",cue:{en:"just set",zh:"刚好凝固"}},
+ {id:"chickpea",en:"Chickpeas",zh:"鹰嘴豆",col:"#e3c07a",m:"pot",cue:{en:"hot all through",zh:"整体热透"}},
+ {id:"chickmince",en:"Chicken mince",zh:"鸡肉末",col:"#efc2b0",m:"wok",cue:{en:"no pink is left",zh:"完全不见粉色"}},
+ {id:"squid",en:"Squid rings",zh:"鱿鱼圈",col:"#f3e6e2",m:"wok",cue:{en:"they turn white and curl, after 1–2 minutes (longer makes them tough)",zh:"变白卷起，大约 1–2 分钟（炒久了会变硬）"}},
+ {id:"tuna",en:"Tuna in water",zh:"水浸金枪鱼",col:"#d9b9a6",m:"wok",cue:{en:"hot all through",zh:"整体热透"}},
+ {id:"tempeh",en:"Tempeh",zh:"天贝",col:"#d6bd8a",m:"air",cue:{en:"the edges turn golden",zh:"边缘金黄"}},
+ {id:"edamame",en:"Shelled edamame",zh:"毛豆仁",col:"#7fb04a",m:"wok",cue:{en:"bright green and hot through",zh:"颜色鲜绿、整体热透"}}];
+const V = [
+ {id:"broccoli",en:"Broccoli",zh:"西兰花",col:"#5f9a3f"},{id:"carrot",en:"Carrot",zh:"胡萝卜",col:"#e98a3a"},
+ {id:"kailan",en:"Kailan",zh:"芥兰",col:"#3f7a34"},{id:"bokchoy",en:"Bok choy",zh:"小白菜",col:"#8fbf62"},
+ {id:"spinach",en:"Spinach",zh:"菠菜",col:"#2f7a33"},{id:"capsicum",en:"Capsicum",zh:"彩椒",col:"#e0a52f"},
+ {id:"tomato",en:"Tomato",zh:"番茄",col:"#d9533b"},{id:"mushroom",en:"Mushroom",zh:"蘑菇",col:"#b89a7a"},
+ {id:"cabbage",en:"Cabbage",zh:"大白菜",col:"#c7dd9a"},{id:"longbean",en:"Long beans",zh:"豆角",col:"#4f8a3a"},
+ {id:"cucumber",en:"Cucumber",zh:"黄瓜",col:"#8cc063"},{id:"zucchini",en:"Zucchini",zh:"西葫芦",col:"#9fbf5a"},
+ {id:"cauliflower",en:"Cauliflower",zh:"花椰菜",col:"#efe8d4"},{id:"eggplant",en:"Brinjal",zh:"茄子",col:"#5b3a6b"},
+ {id:"kangkong",en:"Kang kong",zh:"空心菜",col:"#3f8a3a"},{id:"chyesim",en:"Chye sim",zh:"菜心",col:"#5f9a3f"},
+ {id:"beansprout",en:"Bean sprouts",zh:"豆芽",col:"#f3efd9"},{id:"okra",en:"Lady's finger",zh:"秋葵",col:"#6aa548"},
+ {id:"snowpea",en:"Snow peas",zh:"荷兰豆",col:"#7fbf4f"},{id:"onion",en:"Onion",zh:"洋葱",col:"#c9a2c9"},
+ {id:"asparagus",en:"Asparagus",zh:"芦笋",col:"#6f9a3a"},{id:"bittergourd",en:"Bitter gourd",zh:"苦瓜",col:"#7fae4a"}];
+const SA = [
+ {id:"oil",en:"Oil",zh:"油",col:"#e2b33a",salty:0},{id:"lsoy",en:"Light soy",zh:"生抽",col:"#4a2a18",salty:1},
+ {id:"oyster",en:"Oyster sauce",zh:"蚝油",col:"#6b3f22",salty:1},{id:"fishs",en:"Fish sauce",zh:"鱼露",col:"#8a5a2b",salty:1},
+ {id:"sesame",en:"Sesame oil",zh:"香油",col:"#c98a2a",salty:0},{id:"lemon",en:"Lemon juice",zh:"柠檬汁",col:"#f3e27a",salty:0},
+ {id:"vinegar",en:"Black vinegar",zh:"黑醋",col:"#2b1a12",salty:0},{id:"chilli",en:"Chilli flakes",zh:"辣椒碎",col:"#b8361f",salty:0},
+ {id:"olive",en:"Olive oil",zh:"橄榄油",col:"#c9b23a",salty:0},{id:"dsoy",en:"Dark soy",zh:"老抽",col:"#2a1608",salty:1},
+ {id:"lime",en:"Lime juice",zh:"青柠汁",col:"#d6e88a",salty:0},{id:"ricevin",en:"Rice vinegar",zh:"米醋",col:"#f1e6c4",salty:0},
+ {id:"pepper",en:"Black pepper",zh:"黑胡椒碎",col:"#3a3a3a",salty:0},{id:"curry",en:"Curry powder",zh:"咖喱粉",col:"#d39a2a",salty:0},
+ {id:"chillisauce",en:"Chilli sauce",zh:"辣椒酱",col:"#c8321e",salty:1},{id:"kecap",en:"Sweet soy (kecap manis)",zh:"甜酱油",col:"#3b2414",salty:1}];
+const SALTY = ["Light soy","Oyster sauce","Dark soy","Fish sauce"];
+
+const T = {
+ sHint:{en:"No cups filled yet.",zh:"还没有调料。"},sPick:{en:"Tap below to fill up to 3 cups:",zh:"点下面的调料，最多放 3 杯："},sFull:{en:"All 3 cups are full. Tap a filled one below to empty it.",zh:"3 个杯都满了，点下面已选的调料可以取消。"},sStar:{en:"* salty sauce (counts toward sodium)",zh:"* 咸味酱汁（计入钠含量）"},
+ nWeek:{en:"My week",zh:"我的一周"},nFaq:{en:"FAQ",zh:"常见问题"},
+ addWeek:{en:"Add to my week",zh:"加入我的一周"},added:{en:"Added to your week ✓",zh:"已加入 ✓"},
+ wT:{en:"Plan a few meals",zh:"排几顿饭"},wP:{en:"Add recipes or your own boxes. The shopping list adds up how many boxes of each food you need.",zh:"把菜谱或自己搭配的盒子加进来，购物清单会自动算出每样食材要几盒。"},
+ wPlan:{en:"My meals",zh:"我的餐单"},wShop:{en:"Shopping list",zh:"购物清单"},wCopy:{en:"Copy list",zh:"复制清单"},wClear:{en:"Clear week",zh:"清空"},
+ wNote:{en:"Your week is saved only in this browser.",zh:"你的餐单只保存在这个浏览器里。"},
+ wEmpty:{en:"Nothing yet. Add a recipe or build a box above.",zh:"还没有内容。去上面加一道菜谱或搭配一个盒子。"},
+ wMeals:{en:"meals",zh:"餐"},myBox:{en:"My box",zh:"我的搭配"},
+ gC:{en:"Carbs",zh:"主食"},gPr:{en:"Protein",zh:"蛋白质"},gV:{en:"Vegetables",zh:"蔬菜"},gS:{en:"Sauces and oil",zh:"调料和油"},gX:{en:"Also",zh:"另备"},
+ box:{en:"box",zh:"盒"},boxes:{en:"boxes",zh:"盒"},copied:{en:"Copied ✓",zh:"已复制 ✓"},copyFail:{en:"Select and copy the list below.",zh:"请手动选中下面的清单复制。"},
+ uT:{en:"Why we dropped the paper version",zh:"为什么我们不用纸了"},
+ uP:{en:"Our first prototype was a printed baking-paper sheet. Testers found it easy to follow, but it went in the bin after every meal. So we rebuilt it as one board that lasts.",zh:"我们的第一版原型是印好份量的烘焙纸。测试者觉得好上手，但每顿饭后就扔掉了。所以我们把它重做成一块能一直用的备餐板。"},
+ u1:{en:"printed sheets a year with our first idea, if you cook one meal a day",zh:"张纸：第一版方案下，每天做一顿饭一年要用掉的量"},u2:{en:"board, washed and used again, every day",zh:"块板：洗干净，每天接着用"},
+ p1h:{en:"Steel that lasts",zh:"耐用的不锈钢"},p1p:{en:"The food boxes and cups are standard stainless steel: no coating or ink touches your food.",zh:"食物盒和调料杯都是标准不锈钢，没有涂层或油墨碰到食物。"},
+ p2h:{en:"Only one custom part",zh:"只有一个定制件"},p2p:{en:"Boxes, board and cups are off-the-shelf, so a lost or broken one is easy to replace. Only the base is made by us.",zh:"盒子、砧板、调料杯都是现成的标准件，丢了坏了很好补。只有底座是我们做的。"},
+ p3h:{en:"Easy to keep clean",zh:"好清洁"},p3p:{en:"Shallow 1.5–2 mm grooves and an overhanging edge, so water runs off instead of collecting in corners.",zh:"1.5–2 mm 的浅凹槽加外挑边缘，水会流走，不会积在角落。"},
+ qT:{en:"Questions",zh:"常见问题"},
+ fbT:{en:"Tried it? Tell us.",zh:"试过了？告诉我们。"},fbP:{en:"We are students still improving the board. Two minutes of feedback shapes the next version.",zh:"我们是还在改进这块板的学生，两分钟的反馈会决定下一版。"},
+ fb1:{en:"What did you like?",zh:"你喜欢哪一点？"},fb2:{en:"What would stop you using it every day?",zh:"什么会让你不想每天用？"},fb3:{en:"What would you pay for a set?",zh:"一套你愿意付多少钱？"},
+ fbGo:{en:"Give feedback",zh:"填写反馈"},fbSoon:{en:"The feedback form opens at the gala on 11 Dec.",zh:"反馈表将在 12 月 11 日展会时开放。"},
+ feedback:{en:"Give feedback",zh:"填写反馈"},
+ nBuild:{en:"Try a combination",zh:"自己搭配"},nRec:{en:"Recipes",zh:"菜谱"},nFacts:{en:"Good to know",zh:"营养小知识"},nGala:{en:"Gala",zh:"展会"},
+ h1:{en:"A prep board that measures your portions for you",zh:"一块帮你量好份量的备餐板"},heroNote:{en:"our 1:2 prototype, printed at the SUTD Fab Lab",zh:"我们在 SUTD Fab Lab 打印的 1:2 模型"},bHand:{en:"fill each box up to the dashed line ↓",zh:"每个盒子装到虚线 ↓"},
+ ph1:{en:"All 8 parts on one print bed: 3 h 16 min, 156.8 g of PLA (printer report).",zh:"8 个零件一次打完：3 小时 16 分钟，156.8 g PLA（打印机读数）。"},ph2:{en:"The base has only shallow grooves, so it wipes clean.",zh:"底座只有浅浅的凹槽，一擦就干净。"},ph3:{en:"Every box lifts straight out. The full-size version is next.",zh:"每个盒子都能直接拿起来。下一步是全尺寸版本。"},
+ lead:{en:"We are six students in SUTD's Sustainable Product Design programme. Many beginner cooks we met didn't know how much rice, meat and vegetables to use, so they guessed or ordered takeaway. Our board has three boxes: fill each one to its line and the meal follows Singapore's My Healthy Plate.",zh:"我们是 SUTD 可持续产品设计专业的六个学生。我们接触到的很多新手厨师不知道饭、肉、菜该放多少，只好凭感觉或者点外卖。这块板上有三个盒子，每个装到线，这顿饭就符合新加坡 My Healthy Plate 的比例。"},
+ tg1:{en:"boxes",zh:"三个盒子"},tg2:{en:"sauce cups",zh:"调料杯"},tg3:{en:"scales needed",zh:"台秤"},tg4:{en:"recipes",zh:"道菜谱"},
+ ctaBuild:{en:"Try a combination",zh:"自己搭一顿"},ctaRec:{en:"See recipes",zh:"看菜谱"},aiLbl:{en:"AI concept render",zh:"AI 概念效果图"},
+ bT:{en:"Try your own combination",zh:"自己搭一顿试试"},bP:{en:"Pick what is in your fridge. We show how full each box should be and a simple way to cook it.",zh:"挑冰箱里有的食材，我们告诉你每个盒子装多少，以及一个简单的做法。"},
+ b1:{en:"Carbs",zh:"主食"},b2:{en:"Protein",zh:"蛋白质"},b3:{en:"Vegetables",zh:"蔬菜"},b3e:{en:"400 mL · pick 1–2",zh:"400 mL · 选 1–2 种"},b4:{en:"Sauce cups",zh:"调料杯"},b4e:{en:"3 cups · 1–5 mL each",zh:"3 个杯 · 每杯 1–5 mL"},
+ bNote:{en:"Times are a guide. Always cook meat, fish and eggs until done.",zh:"时间仅供参考，肉、鱼、蛋一定要做熟。"},
+ cooked:{en:"cooked, pressed lightly to the line",zh:"熟的，轻压到线"},raw:{en:"raw, in 2 cm cubes",zh:"生的，切 2 cm 小块"},
+ sumC:{en:"Carbs",zh:"主食"},sumP:{en:"Protein",zh:"蛋白质"},sumV:{en:"Veg",zh:"蔬菜"},
+ mA:{en:"Sodium from sauces: about",zh:"酱汁带来的钠：约"},mB:{en:"mg of the 2,000 mg daily limit (estimate)",zh:"毫克，每日上限 2,000 毫克（估算）"},mNone:{en:"No salty sauce yet. Daily sodium limit: 2,000 mg.",zh:"还没加咸味酱汁。每日钠上限 2,000 毫克。"},
+ hT:{en:"How to cook it",zh:"怎么做"},matchA:{en:"We have a full recipe for this:",zh:"这个组合有完整菜谱："},matchB:{en:"Similar recipe:",zh:"相似菜谱："},
+ rT:{en:"Recipes we wrote for the board",zh:"为备餐板写的菜谱"},rP:{en:"Twelve everyday dishes with ingredients from any Singapore supermarket. Tap one to see what goes in each box.",zh:"十二道家常菜，食材在新加坡的超市都买得到。点开看每个盒子装什么。"},
+ all:{en:"All",zh:"全部"},wok:{en:"Stir-fry",zh:"炒"},air:{en:"Air fryer",zh:"空气炸锅"},steam:{en:"Steam",zh:"蒸"},pot:{en:"Boil & simmer",zh:"煮"},
+ min:{en:"min",zh:"分钟"},serves:{en:"1 serving",zh:"1 人份"},sod:{en:"sodium ≈",zh:"钠约"},
+ carbs:{en:"carbs",zh:"主食"},protein:{en:"protein",zh:"蛋白质"},veg:{en:"veg",zh:"蔬菜"},
+ inbox:{en:"What goes in each box",zh:"每个盒子装什么"},cupsT:{en:"Sauce cups",zh:"调料杯"},stepsT:{en:"Cook it",zh:"开始做"},empty:{en:"not used",zh:"不用"},
+ fT:{en:"Where the numbers come from",zh:"这些数字从哪来"},fP:{en:"Four numbers we designed around, taken from Singapore's Health Promotion Board and HealthHub.",zh:"我们设计时依据的四个数字，来自新加坡保健促进局和 HealthHub。"},
+ f1h:{en:"Half is veg",zh:"一半是蔬菜"},f1p:{en:"My Healthy Plate fills half the plate with vegetables and fruit. That is why the veg box is twice as big as the other two.",zh:"My Healthy Plate 建议餐盘一半是蔬果，所以蔬菜盒是另外两个的两倍大。"},
+ f2h:{en:"Rice grows",zh:"米会长大"},f2p:{en:"Uncooked rice swells to about 2.5–3 times its volume. Fill the carb box with cooked rice, not raw.",zh:"生米煮熟后体积约变成 2.5–3 倍。主食盒请装熟饭，不要装生米。"},
+ f3h:{en:"mg of sodium a day",zh:"毫克钠 / 天"},f3p:{en:"What Singapore residents eat on average, almost double the 2,000 mg limit (about one teaspoon of salt).",zh:"新加坡居民平均每天摄入量，几乎是 2,000 毫克上限（约一茶匙盐）的两倍。"},
+ f4h:{en:"One cup of oil",zh:"一杯油就够"},f4p:{en:"Pick a healthier oil such as canola, olive or soybean, and let one cup be enough for the whole dish.",zh:"选芥花籽油、橄榄油、大豆油等健康油，一整道菜用一杯就够。"},
+ sT:{en:"How salty is \"a little sauce\"?",zh:"“放一点酱油”到底有多咸？"},sP:{en:"Slide to the amount of soy, oyster or fish sauce you usually pour. Each tablespoon adds roughly 500 mg of sodium.",zh:"拖动到你平时倒的酱油、蚝油或鱼露的量。每汤匙大约 500 毫克钠。"},
+ sR1:{en:"tbsp of sauce ≈",zh:"汤匙酱汁 ≈"},sR2:{en:"mg sodium,",zh:"毫克钠，"},sR3:{en:"of the daily limit",zh:"占每日上限"},
+ srcL:{en:"Sources:",zh:"来源："},srcN:{en:"HealthHub sodium campaign (about 500 mg per tablespoon of sauce)",zh:"HealthHub 减钠宣传（每汤匙酱汁约 500 毫克钠）"},
+ hwT:{en:"How to use it",zh:"怎么用"},
+ h1h:{en:"Chop on the board",zh:"在砧板上切"},h1p:{en:"The cutting board sits in the middle, the boxes right beside it.",zh:"砧板在中间，盒子就在两边。"},
+ h2h:{en:"Fill to the line",zh:"装到线"},h2p:{en:"Carbs, protein and vegetables each go into their own box, sauces into the 1–5 mL cups.",zh:"主食、蛋白质、蔬菜各进各的盒子，酱汁倒进 1–5 mL 小杯。"},
+ h3h:{en:"Cook any way",zh:"随便怎么做"},h3p:{en:"Wok, steamer, pot or air fryer. Then wash the steel boxes and wipe the board.",zh:"炒、蒸、煮、空气炸锅都行。做完洗钢盒、擦底板。"},
+ gT:{en:"Come and try it",zh:"来现场试试"},gD:{en:"Fri 11 Dec 2026, 6–10 pm",zh:"2026 年 12 月 11 日（周五）晚 6–10 点"},gW:{en:"MIDB Final Exhibition and Sales Gala, Campus Centre Level 2, SUTD (outside the canteen)",zh:"MIDB 期末展览暨销售会，SUTD Campus Centre 二楼（食堂外）"},
+ gP:{en:"Watch our story, follow the team, or reserve a set.",zh:"看看我们的故事，关注团队，或者预订一套。"},
+ video:{en:"Watch the video",zh:"看视频"},linkedin:{en:"LinkedIn post",zh:"LinkedIn 帖子"},preorder:{en:"Reserve a set",zh:"预订"},social:{en:"Follow us",zh:"关注我们"},
+ nolinks:{en:"Video and reservation links arrive before the gala.",zh:"视频和预订链接会在展会前放上来。"},
+ ft1:{en:"Portion Prep Board is a student venture by Team Fat Killer (Team 6), SUTD 01.505 Innovation by Design, MSc in Sustainable Product Design, 2026.",zh:"Portion Prep Board 是 SUTD 01.505 Innovation by Design 课程的学生项目，由 Team Fat Killer（第 6 组，可持续产品设计硕士）制作，2026。"},
+ ft2:{en:"The 1:1:2 layout follows the Health Promotion Board's My Healthy Plate; the 200 / 200 / 400 mL volumes are our design targets. A portion guide for everyday cooking, not medical or dietary advice. Sodium figures are estimates.",zh:"1:1:2 布局依据新加坡保健促进局的 My Healthy Plate；200 / 200 / 400 mL 是我们的设计目标值。这是日常做饭的份量参考，不是医疗或营养建议。钠含量为估算。"}
+};
+
+const STEPS = {
+ wok:{en:["Heat the oil in a pan or wok.","Add the {p} and cook until {cue}.","Add the {v} with 2 tbsp water; cover for 2–3 minutes.","Add the rest of the sauces, toss, and serve with the {c}."],
+      zh:["锅里倒油烧热。","下{p}，炒到{cue}。","加{v}和 2 汤匙水，盖盖焖 2–3 分钟。","加入其余调料翻匀，配{c}吃。"]},
+ steam:{en:["Put the {p} on a plate and steam 8–10 minutes, until {cue}.","Blanch the {v} for 2 minutes.","Drizzle the sauces over and serve with the {c}."],
+        zh:["{p}放盘中，大火蒸 8–10 分钟，到{cue}。","{v}焯水 2 分钟。","淋上调料，配{c}吃。"]},
+ air:{en:["Toss the {p} and {v} with the oil and sauces.","Air-fry at about 200°C for 12–15 minutes, shaking halfway, until {cue}.","Serve with the {c}."],
+      zh:["{p}和{v}加油和调料拌匀。","约 200°C 空气炸 12–15 分钟，中途翻一次，到{cue}。","配{c}吃。"]},
+ pot:{en:["Soften the {v} with the oil in a pot for 3 minutes.","Add the {p} and 100 mL water; simmer 8 minutes until {cue}.","Add the sauces and serve with the {c}."],
+      zh:["锅里放油，{v}炒 3 分钟到变软。","加{p}和 100 mL 清水，小火煮 8 分钟到{cue}。","加调料，配{c}吃。"]}
+};
+const RAWNOTE = {en:"Cook the raw {c} first: boil 10–12 minutes, or air-fry 10 minutes before the rest, until a fork slides in.",zh:"生的{c}要先做熟：水煮 10–12 分钟，或先放空气炸锅 10 分钟，叉子能插进去即可。"};
+const COOKNOTE = {en:"Cook the {c} first (or use leftovers), then measure it into the carb box.",zh:"{c}先煮好（或用剩饭），再装进主食盒量。"};
+
+let lang = "en";
+try { lang = localStorage.getItem("ppb-lang") || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
+const st = {c:"brown",p:"chicken",v:["broccoli","carrot"],s:{oil:5,lsoy:5,oyster:5}};
+let fm = "all";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t = k => T[k][lang];
+const L = o => o[lang];
+const nm = o => o[lang];
+const mgOf = ml => Math.round(ml * 500 / 15 / 10) * 10;
+
+/* seeded texture dots */
+const dots = (x,y,w,h,col,n,seed) => { let s=seed, out=""; for(let i=0;i<n;i++){ s=s*16807%2147483647; const a=s/2147483647; s=s*16807%2147483647; const b=s/2147483647; s=s*16807%2147483647; const r=2+3*(s/2147483647); out+=`<circle cx="${(x+a*w).toFixed(1)}" cy="${(y+b*h).toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" opacity=".35"/>`; } return out; };
+
+/* balanced plate picture: quarter carbs, quarter protein, half veg */
+/* ---------- food drawings: top-down, shaded, seeded ---------- */
+const rng = seed => { let s = Math.abs(Math.floor(seed)) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+const f1 = n => n.toFixed(1);
+const SH = (s) => s; /* readability helper */
+const cube = (x,y,s,a,col,rad,extra="") => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><rect x="${f1(-s/2+1.6)}" y="${f1(-s/2+2.2)}" width="${f1(s)}" height="${f1(s)}" rx="${rad}" fill="#000" opacity=".22"/><rect x="${f1(-s/2)}" y="${f1(-s/2)}" width="${f1(s)}" height="${f1(s)}" rx="${rad}" fill="${col}"/>${extra}<rect x="${f1(-s/2)}" y="${f1(-s/2)}" width="${f1(s)}" height="${f1(s)}" rx="${rad}" fill="url(#shd)"/></g>`;
+const bar = (x,y,w,h,a,col,rad) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><rect x="${f1(-w/2+1.4)}" y="${f1(-h/2+2)}" width="${f1(w)}" height="${f1(h)}" rx="${rad}" fill="#000" opacity=".22"/><rect x="${f1(-w/2)}" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${rad}" fill="${col}"/><rect x="${f1(-w/2)}" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="${rad}" fill="url(#shd)"/></g>`;
+const ball = (x,y,r,col) => `<circle cx="${f1(x+1.2)}" cy="${f1(y+1.8)}" r="${f1(r)}" fill="#000" opacity=".22"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${col}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#bll)"/>`;
+const leaf = (x,y,rx,ry,a,col,vein) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><ellipse cx="1.5" cy="2" rx="${f1(rx)}" ry="${f1(ry)}" fill="#000" opacity=".2"/><ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="${col}"/><ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#shd)"/><path d="M${f1(-rx*.85)} 0 H${f1(rx*.8)}" stroke="${vein}" stroke-width="1.2" opacity=".8"/></g>`;
+const scat = (x,y,w,h,r,n,fn) => { let o = ""; for (let i=0;i<n;i++) o += fn(x - 6 + r()*(w+12), y - 6 + r()*(h+12)); return o; };
+
+const FOOD = {
+ brown:{base:"#b48956",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/7),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="3.3" ry="1.7" transform="rotate(${f1(r()*180)} ${f1(px)} ${f1(py)})" fill="${pick(r,["#d9b98a","#cfa776","#e3c99e","#c49766","#dcbf92"])}"/>`) + scat(x,y,w,h,r,Math.round(w*h/90),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="1.6" ry=".8" fill="#fff" opacity=".55"/>`)},
+ pasta:{base:"#b98445",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const a=r()*180;return `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><rect x="-8" y="-3" width="17" height="7" rx="2" fill="#000" opacity=".2"/><path d="M-9 -3.5 L8 -3.5 L10 3.5 L-7 3.5Z" fill="${pick(r,["#e2b66d","#d9a95c","#e8c07a"])}"/><path d="M-6 -3 L-4 3 M-2 -3 L0 3 M2 -3 L4 3" stroke="#b98445" stroke-width=".8" opacity=".6"/><ellipse cx="9" cy="0" rx="1.4" ry="3.4" fill="#8a5a2b" opacity=".55"/><rect x="-9" y="-3.5" width="19" height="7" fill="url(#shd)"/></g>`;})},
+ soba:{base:"#6f5843",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/26),(px,py)=>`<path d="M${f1(px)} ${f1(py)} q ${f1(8+r()*8)} ${f1(-6+r()*12)} ${f1(18+r()*10)} ${f1(-4+r()*8)} t ${f1(14+r()*8)} ${f1(-3+r()*6)}" fill="none" stroke="${pick(r,["#9c8466","#8a735a","#a88f70"])}" stroke-width="2.4" stroke-linecap="round"/>`)},
+ beehoon:{base:"#d8ccb2",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/18),(px,py)=>`<path d="M${f1(px)} ${f1(py)} q ${f1(10+r()*8)} ${f1(-8+r()*16)} ${f1(22+r()*10)} ${f1(-5+r()*10)}" fill="none" stroke="${pick(r,["#faf4e6","#efe5cf","#f6eedb"])}" stroke-width="1.4" stroke-linecap="round"/>`)},
+ sweetpotato:{base:"#b45a22",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>cube(px,py,13+r()*3,r()*90,pick(r,["#ee9a4f","#f2a65e","#e48a3d"]),3,r()<.4?`<rect x="-7" y="-7" width="14" height="3" fill="#8a3d2a" opacity=".7"/>`:""))},
+ potato:{base:"#b8935a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>cube(px,py,13+r()*3,r()*90,pick(r,["#f0d79c","#e9cc88","#f3dfae"]),3,r()<.45?`<rect x="-7" y="-7" width="14" height="3" fill="#a5743d" opacity=".8"/>`:""))},
+ chicken:{base:"#c98d7a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>cube(px,py,15+r()*4,r()*90,pick(r,["#f3c4b3","#f0b8a6","#f6cfc0","#eeb1a0"]),5,`<path d="M-5 -3 q 4 2 9 0 M-4 3 q 4 2 8 0" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/>`))},
+ fish:{base:"#d9cdb8",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/90),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><ellipse cx="1.5" cy="2" rx="11" ry="8" fill="#000" opacity=".18"/><ellipse rx="11" ry="8" fill="${pick(r,["#f8f4ec","#f2ece0","#faf6ef"])}"/><path d="M-6 -4 q 3 4 0 8 M-1 -6 q 3 6 0 12 M4 -5 q 3 5 0 10" stroke="#d6cab4" stroke-width="1.1" fill="none"/><ellipse rx="11" ry="8" fill="url(#shd)"/></g>`)},
+ salmon:{base:"#c4572e",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>cube(px,py,15+r()*3,r()*90,pick(r,["#f4895a","#f7976a","#ef7d4f"]),4,`<path d="M-8 -3 L3 -8 M-8 3 L8 -5 M-4 8 L8 1" stroke="#ffe3d3" stroke-width="1.6"/>`))},
+ prawn:{base:"#e3c4b4",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/110),(px,py)=>{const c=pick(r,["#f28c6a","#f39b78","#ee8060"]);return `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*360)})"><path d="M-8 -1 A8 8 0 1 1 1 8" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="7" stroke-linecap="round" transform="translate(1.4 2)"/><path d="M-8 -1 A8 8 0 1 1 1 8" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-8 -1 A8 8 0 1 1 1 8" fill="none" stroke="#fff3ea" stroke-width="7" stroke-dasharray="1.2 4" stroke-linecap="butt" opacity=".7"/><path d="M1 8 l-4 5 l6 -1z" fill="#d9442c"/></g>`;})},
+ beef:{base:"#5f241d",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/100),(px,py)=>bar(px,py,22+r()*6,7,r()*180,pick(r,["#9c3f33","#8a3429","#a84b3e","#7e3026"]),3))},
+ pork:{base:"#a8695e",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/11),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(2+r()*2.2)}" ry="${f1(1.6+r()*1.8)}" fill="${pick(r,["#d39484","#c98476","#e0a597","#b97366","#dba08f"])}"/>`)},
+ tofu:{base:"#cdbb92",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/100),(px,py)=>cube(px,py,16+r()*3,r()*90,pick(r,["#f6eed6","#f1e6c8","#f8f1de"]),2.5))},
+ egg:{base:"#d9ad2e",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/150),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><path d="M-12 0 q 2 -9 11 -8 q 10 -1 12 6 q 1 8 -9 9 q -12 3 -14 -7z" fill="#000" opacity=".18" transform="translate(1.5 2)"/><path d="M-12 0 q 2 -9 11 -8 q 10 -1 12 6 q 1 8 -9 9 q -12 3 -14 -7z" fill="${pick(r,["#f6d861","#f3cf4a","#fae17a"])}"/><ellipse cx="-3" cy="-3" rx="4" ry="2" fill="#fff" opacity=".45"/></g>`)},
+ chickpea:{base:"#a87f3e",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/48),(px,py)=>ball(px,py,5+r()*1.2,pick(r,["#e3c07a","#dbb56c","#e8c888"])) + `<path d="M${f1(px-1)} ${f1(py-4)} q 2 2 1 4" stroke="#b88f4a" stroke-width=".9" fill="none"/>`)},
+ broccoli:{base:"#2a5520",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/140),(px,py)=>{let o=`<rect x="${f1(px-2.5)}" y="${f1(py+3)}" width="5" height="11" rx="2" fill="#a9c97a"/>`;for(let i=0;i<8;i++){const a=i/8*6.28+r(),d=i?5+r()*2:0;o+=ball(px+Math.cos(a)*d,py+Math.sin(a)*d,4.6+r()*1.5,pick(r,["#4f8a34","#5f9a3f","#3f7a2c","#57923a"]));}return o+`<circle cx="${f1(px-2)}" cy="${f1(py-3)}" r="1.2" fill="#9ccb6a"/><circle cx="${f1(px+3)}" cy="${f1(py+1)}" r="1" fill="#9ccb6a"/>`;})},
+ carrot:{base:"#b8521a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const s=7.5+r()*2;return `<circle cx="${f1(px+1.3)}" cy="${f1(py+2)}" r="${f1(s)}" fill="#000" opacity=".2"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="#ee8434"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s*.62)}" fill="#f6a55e"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s*.25)}" fill="#f9bf86"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="url(#bll)" opacity=".6"/>`;})},
+ kailan:{base:"#1f441b",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/110),(px,py)=>{const a=r()*180;return `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><rect x="-14" y="-2" width="16" height="4" rx="2" fill="#8fbf62"/></g>` + leaf(px,py,12,7,a,pick(r,["#3f7a34","#356d2c","#2f6528"]),"#7fae5a");})},
+ bokchoy:{base:"#4f7d31",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/120),(px,py)=>{const a=r()*180;return leaf(px,py,12,8,a,pick(r,["#5f9a3f","#4f8a34"]),"#a9d07a") + `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#eef3dc"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="url(#shd)"/></g>`;})},
+ spinach:{base:"#1b421b",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>leaf(px,py,11,6.5,r()*180,pick(r,["#2f7a33","#3a8a3a","#276b2b","#33803a"]),"#79b46a"))},
+ capsicum:{base:"#6e2f17",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/80),(px,py)=>{const c=pick(r,["#e9b233","#d9442c","#5f9a3f","#f0c040"]);return `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><path d="M-10 2 q 10 -8 20 0" stroke="#000" stroke-opacity=".2" stroke-width="6" fill="none" stroke-linecap="round" transform="translate(1 2)"/><path d="M-10 2 q 10 -8 20 0" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-7 -.5 q 7 -5 14 0" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none"/></g>`;})},
+ tomato:{base:"#8a2518",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/85),(px,py)=>{const s=7+r()*1.5;return ball(px,py,s,pick(r,["#e0402b","#d9533b","#e64a32"])) + `<path d="M${f1(px-2.5)} ${f1(py-s+1.5)} l2.5 2 l2.5 -2 M${f1(px)} ${f1(py-s+3.5)} v-3" stroke="#3f7a2c" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;})},
+ mushroom:{base:"#6b4f36",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/90),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*360)})"><path d="M-9 0 a9 8 0 0 1 18 0 z" fill="#000" opacity=".2" transform="translate(1.3 2)"/><rect x="-2.6" y="-1" width="5.2" height="9" rx="2" fill="#efe2cb"/><path d="M-9 0 a9 8 0 0 1 18 0 z" fill="${pick(r,["#c9ab88","#bf9e79","#d4b894"])}"/><path d="M-6 -1 l2 -4 M-2 -1 l1 -5 M2 -1 l-0 -5 M6 -1 l-2 -4" stroke="#8a6a4c" stroke-width=".8"/></g>`)},
+ cabbage:{base:"#93b35d",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/140),(px,py)=>leaf(px,py,14,10,r()*180,pick(r,["#dcebb8","#cfe3a2","#e6f0c8"]),"#ffffff"))},
+ longbean:{base:"#24481f",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/70),(px,py)=>bar(px,py,14,5.5,r()*180,pick(r,["#5f9a3f","#6aa548","#4f8a34"]),2.7))},
+ cucumber:{base:"#2f5a25",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const s=8+r()*1.5;let o=`<circle cx="${f1(px+1.3)}" cy="${f1(py+2)}" r="${f1(s)}" fill="#000" opacity=".2"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="#3f7a2c"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s-1.6)}" fill="#cfe6a8"/>`;for(let i=0;i<5;i++){const a=i/5*6.28;o+=`<ellipse cx="${f1(px+Math.cos(a)*s*.35)}" cy="${f1(py+Math.sin(a)*s*.35)}" rx="1.3" ry=".8" fill="#f4f8e6"/>`;}return o;})},
+ zucchini:{base:"#4a6b25",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const s=8+r()*1.5;return `<circle cx="${f1(px+1.3)}" cy="${f1(py+2)}" r="${f1(s)}" fill="#000" opacity=".2"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="#5f8f2f"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s-1.6)}" fill="#eef2c9"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s*.3)}" fill="#dfe7ac"/>`;})},
+ quinoa:{base:"#b49b6a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/4),(px,py)=>`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(1.5+r()*.6)}" fill="${pick(r,["#e6d6aa","#dcc896","#efe2be","#e6d6aa","#b8563f","#3a2c24"])}"/>`) + scat(x,y,w,h,r,Math.round(w*h/60),(px,py)=>`<circle cx="${f1(px)}" cy="${f1(py)}" r=".8" fill="#fff" opacity=".6"/>`)},
+ mixedrice:{base:"#6b4438",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/7),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="3.3" ry="1.7" transform="rotate(${f1(r()*180)} ${f1(px)} ${f1(py)})" fill="${pick(r,["#d9b98a","#a0524a","#3b2430","#cfa776","#8a3f3a","#e3c99e"])}"/>`) + scat(x,y,w,h,r,Math.round(w*h/90),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="1.6" ry=".8" fill="#fff" opacity=".45"/>`)},
+ wmnoodle:{base:"#9c7748",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/26),(px,py)=>`<path d="M${f1(px)} ${f1(py)} q ${f1(8+r()*8)} ${f1(-6+r()*12)} ${f1(18+r()*10)} ${f1(-4+r()*8)} t ${f1(14+r()*8)} ${f1(-3+r()*6)}" fill="none" stroke="${pick(r,["#d4ad74","#c99f63","#ddb983"])}" stroke-width="3" stroke-linecap="round"/>`)},
+ corn:{base:"#c99a1a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/22),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><rect x="-2.6" y="-2" width="5.6" height="5" rx="2" fill="#000" opacity=".2"/><rect x="-3" y="-2.6" width="6" height="5" rx="2.2" fill="${pick(r,["#f6d24a","#f2c836","#f9dc6a"])}"/><rect x="-3" y="-2.6" width="6" height="5" rx="2.2" fill="url(#shd)"/></g>`)},
+ pumpkin:{base:"#b8601a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>cube(px,py,13+r()*3,r()*90,pick(r,["#f29a3a","#f0a64a","#e98a2a"]),3,r()<.5?`<rect x="-7" y="-7" width="14" height="3" fill="#4f7a2a"/>`:""))},
+ chickmince:{base:"#c99383",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/11),(px,py)=>`<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(2+r()*2.2)}" ry="${f1(1.6+r()*1.8)}" fill="${pick(r,["#f1c7b6","#eab7a5","#f6d3c4","#e3ad9b"])}"/>`)},
+ squid:{base:"#d9c9c4",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/110),(px,py)=>{const s=7+r()*2;return `<circle cx="${f1(px+1.2)}" cy="${f1(py+1.8)}" r="${f1(s)}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="4.5"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="none" stroke="${pick(r,["#fbf3ee","#f6e8e2","#fff7f2"])}" stroke-width="4.5"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s+2)}" fill="none" stroke="#e8c9c0" stroke-width=".8"/>`;})},
+ tuna:{base:"#b8917e",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/24),(px,py)=>`<path d="M${f1(px)} ${f1(py)} l${f1(3+r()*4)} ${f1(-2+r()*2)} l${f1(1+r()*2)} ${f1(3+r()*3)} l${f1(-5-r()*3)} ${f1(1+r()*2)}z" fill="${pick(r,["#e9cbb8","#dfbba6","#f0d8c8","#d8ad96"])}"/>`)},
+ tempeh:{base:"#a98c5a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/110),(px,py)=>{let e="";for(let i=0;i<7;i++)e+=`<ellipse cx="${f1(-6+r()*12)}" cy="${f1(-6+r()*12)}" rx="1.8" ry="1.3" fill="#c9a66a"/>`;return cube(px,py,16+r()*3,r()*90,pick(r,["#e6cf9c","#dcc28a","#ecd8aa"]),2.5,e);})},
+ edamame:{base:"#3f6b25",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/34),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><ellipse cx="1" cy="1.6" rx="5" ry="3.8" fill="#000" opacity=".2"/><ellipse rx="5" ry="3.8" fill="${pick(r,["#8cc256","#7fb04a","#96c962"])}"/><ellipse rx="5" ry="3.8" fill="url(#bll)"/></g>`)},
+ cauliflower:{base:"#b9b08f",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/140),(px,py)=>{let o=`<rect x="${f1(px-2.5)}" y="${f1(py+3)}" width="5" height="10" rx="2" fill="#d9e3b8"/>`;for(let i=0;i<8;i++){const a=i/8*6.28+r(),d=i?5+r()*2:0;o+=ball(px+Math.cos(a)*d,py+Math.sin(a)*d,4.6+r()*1.5,pick(r,["#f6f0dc","#efe7cf","#faf5e6"]));}return o;})},
+ eggplant:{base:"#3a2440",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/110),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*360)})"><path d="M-9 0 a9 9 0 0 0 18 0z" fill="#000" opacity=".2" transform="translate(1.3 2)"/><path d="M-9 0 a9 9 0 0 0 18 0z" fill="#5b2f6b"/><path d="M-7.5 0 a7.5 7.5 0 0 0 15 0z" fill="#efe3c4"/><circle cx="-2" cy="3" r=".8" fill="#b9a27a"/><circle cx="2" cy="4" r=".8" fill="#b9a27a"/><circle cx="0" cy="2" r=".8" fill="#b9a27a"/></g>`)},
+ kangkong:{base:"#1f4a1c",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/80),(px,py)=>{const a=r()*180;return (r()<.4?`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><rect x="-8" y="-2.4" width="16" height="4.8" rx="2.4" fill="#9ccb6a"/><circle cx="8" cy="0" r="1.4" fill="#4f7a2a"/></g>`:leaf(px,py,13,4.5,a,pick(r,["#3f8a3a","#357d33","#4a9442"]),"#8fc46a"));})},
+ chyesim:{base:"#3f6f26",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/120),(px,py)=>{const a=r()*180;return leaf(px,py,11,7,a,pick(r,["#4f8a34","#5f9a3f"]),"#a9d07a") + `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><rect x="6" y="-2" width="14" height="4" rx="2" fill="#a9d07a"/><circle cx="7" cy="-3" r="1.6" fill="#f2d23a"/></g>`;})},
+ beansprout:{base:"#cfc6a4",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/30),(px,py)=>{const a=-8+r()*16,b=8+r()*10;return `<path d="M${f1(px)} ${f1(py)} q ${f1(a/2)} ${f1(b/2)} ${f1(a)} ${f1(b)}" stroke="#faf7ea" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="${f1(px)}" cy="${f1(py)}" rx="2.2" ry="1.6" fill="#e9d86a"/>`;})},
+ okra:{base:"#2f5a20",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const s=7+r()*1.5;let pts="";for(let i=0;i<10;i++){const a=i/10*6.283,rr=i%2?s*.82:s;pts+=`${f1(px+Math.cos(a)*rr)},${f1(py+Math.sin(a)*rr)} `;}let o=`<polygon points="${pts}" fill="#000" opacity=".2" transform="translate(1.2 1.8)"/><polygon points="${pts}" fill="#6aa548"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s*.62)}" fill="#dcebb0"/>`;for(let i=0;i<5;i++){const a=i/5*6.283;o+=`<circle cx="${f1(px+Math.cos(a)*s*.38)}" cy="${f1(py+Math.sin(a)*s*.38)}" r="1.2" fill="#f6f8e8"/>`;}return o;})},
+ snowpea:{base:"#2f5a20",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/80),(px,py)=>`<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r()*180)})"><path d="M-11 0 q 11 -8 22 0 q -11 6 -22 0z" fill="#000" opacity=".2" transform="translate(1.2 1.8)"/><path d="M-11 0 q 11 -8 22 0 q -11 6 -22 0z" fill="${pick(r,["#8cc956","#7fbf4f","#96d062"])}"/><circle cx="-4" cy="-1" r="1.4" fill="#b8e08a"/><circle cx="0" cy="-1.4" r="1.4" fill="#b8e08a"/><circle cx="4" cy="-1" r="1.4" fill="#b8e08a"/></g>`)},
+ onion:{base:"#8a5a8a",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/70),(px,py)=>{const s=5+r()*5,a=r()*360;return `<path d="M${f1(px-s)} ${f1(py)} a${f1(s)} ${f1(s)} 0 0 1 ${f1(2*s)} 0" transform="rotate(${f1(a)} ${f1(px)} ${f1(py)})" fill="none" stroke="${pick(r,["#e9d6ea","#d9b3d9","#f4e9f2"])}" stroke-width="2.6" stroke-linecap="round"/>`;})},
+ asparagus:{base:"#2f4f1f",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/70),(px,py)=>{const a=r()*180;return bar(px,py,18,5.5,a,pick(r,["#7faa45","#6f9a3a","#8ab752"]),2.7) + `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(a)})"><path d="M9 -3 q 5 3 0 6z" fill="#5c7f2e"/></g>`;})},
+ bittergourd:{base:"#335a22",d:(x,y,w,h,r)=>scat(x,y,w,h,r,Math.round(w*h/95),(px,py)=>{const s=8+r()*1.5;let o=`<circle cx="${f1(px+1.3)}" cy="${f1(py+2)}" r="${f1(s)}" fill="#000" opacity=".2"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s)}" fill="#6f9f3a" stroke="#4f7a2a" stroke-width="1.6" stroke-dasharray="2 1.5"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(s*.55)}" fill="#f2f6e2"/>`;return o;})}
+};
+const food = (id, x, y, w, h, seed) => { const f = FOOD[id] || FOOD.brown; const r = rng(seed); return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${f.base}"/>` + f.d(x,y,w,h,r); };
+const VEGS = {chicken:["broccoli","carrot"],tofu:["capsicum","zucchini"],prawn:["kailan"],fish:["bokchoy","mushroom"],pork:["longbean"],"tomato-egg":["tomato"],pasta:["spinach","tomato","mushroom"],salmon:["broccoli","tomato"],beef:["capsicum"],soba:["cucumber","carrot"],"fish-soup":["cabbage","tomato"],chickpea:["spinach","tomato"]};
+const seedOf = s => [...String(s)].reduce((a,ch)=>a*31+ch.charCodeAt(0),7) % 100000 + 11;
+
+const plate = (r, uid) => {
+  const [cId, pId] = MATCH[r.id] || ["brown","chicken"], vIds = VEGS[r.id] || ["broccoli"];
+  const sd = seedOf(r.id), n = vIds.length, band = 144 / n;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">
+  <circle cx="100" cy="106" r="92" fill="#000" opacity=".08"/>
+  <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#e3e8e0" stroke-width="2"/>
+  <circle cx="100" cy="100" r="78" fill="#f1f3ef"/>
+  <clipPath id="cp-${uid}"><circle cx="100" cy="100" r="74"/></clipPath>
+  <g clip-path="url(#cp-${uid})">
+   <clipPath id="q1-${uid}"><rect x="26" y="26" width="72" height="72"/></clipPath><g clip-path="url(#q1-${uid})">${food(cId,26,26,72,72,sd)}</g>
+   <clipPath id="q2-${uid}"><rect x="26" y="102" width="72" height="72"/></clipPath><g clip-path="url(#q2-${uid})">${food(pId,26,102,72,72,sd+7)}</g>
+   ${vIds.map((v,i)=>`<clipPath id="q3${i}-${uid}"><rect x="102" y="${f1(26+i*band)}" width="72" height="${f1(band)}"/></clipPath><g clip-path="url(#q3${i}-${uid})">${food(v,102,26+i*band,72,band,sd+13+i)}</g>`).join("")}
+   <path d="M100 26 V174 M26 100 H100" stroke="#f1f3ef" stroke-width="4"/>
+  </g>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/></svg>`;
+};
+
+/* dumbbell board drawing (shared shape) */
+const D = {c:[36,46,122,118], p:[36,182,122,118], v:[482,46,122,254]};
+const boardSVG = () => {
+  const body = (dx,dy,fill,op) => `<rect x="${12+dx}" y="${24+dy}" width="170" height="292" rx="42" fill="${fill}" opacity="${op}"/><rect x="${458+dx}" y="${24+dy}" width="170" height="292" rx="42" fill="${fill}" opacity="${op}"/><rect x="${150+dx}" y="${80+dy}" width="340" height="180" rx="26" fill="${fill}" opacity="${op}"/>`;
+  const box = k => { const [x,y,w,h]=D[k], line=y+h*.22; return `<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" rx="15" fill="#7f8e58" opacity=".55"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="url(#steel)" stroke="#9aa1a6" stroke-width="1.5"/><rect x="${x+7}" y="${y+7}" width="${w-14}" height="${h-14}" rx="8" fill="#e9ecee"/><g id="f-${k}"></g><line x1="${x+7}" x2="${x+w-7}" y1="${line}" y2="${line}" stroke="#c0521a" stroke-width="2" stroke-dasharray="6 4"/><rect x="${x+w/2-14}" y="${y+h-3}" width="28" height="9" rx="3" fill="#b9bfc4"/>`; };
+  return `<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e7ea"/><stop offset="1" stop-color="#b6bcc1"/></linearGradient><linearGradient id="tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c79a"/><stop offset="1" stop-color="#9eae7c"/></linearGradient></defs>
+  ${body(6,10,"#000",".09")}${body(0,0,"url(#tray)","1")}
+  <rect x="178" y="72" width="9" height="196" rx="4.5" fill="#cbd7b0"/><rect x="453" y="72" width="9" height="196" rx="4.5" fill="#cbd7b0"/>
+  ${box("c")}${box("p")}${box("v")}<g id="cupsG"></g>
+  <rect x="203" y="152" width="236" height="100" rx="12" fill="#7f8e58" opacity=".5"/>
+  <path d="M210 148 h222 a10 10 0 0 1 10 10 v82 a10 10 0 0 1 -10 10 h-180 v-6 a16 16 0 0 0 -16 -16 h-36 v-70 a10 10 0 0 1 10 -10z" fill="#f2ece2" stroke="#ddd3c4" stroke-width="1.5"/>
+  <g font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#1f2b1c" paint-order="stroke" stroke="#f3f6ea" stroke-width="4"><text x="97" y="17" text-anchor="middle">200 mL</text><text x="97" y="338" text-anchor="middle">200 mL</text><text x="543" y="338" text-anchor="middle">400 mL</text><text x="430" y="125" text-anchor="middle">1–5 mL</text></g>`;
+};
+const fillTo = (k, ids, seed) => {
+  const [x,y,w,h] = D[k], line = y + h*.22, base = y + h - 7, H = base - line, ww = w - 14;
+  const g = $("f-"+k);
+  const band = H / ids.length;
+  g.innerHTML = `<clipPath id="cl-${k}"><rect x="${x+7}" y="${f1(line)}" width="${ww}" height="${f1(H)}" rx="8"/></clipPath><g clip-path="url(#cl-${k})" style="transform-origin:${x+w/2}px ${base}px">` +
+    ids.map((id,i) => `<clipPath id="cl-${k}${i}"><rect x="${x+7}" y="${f1(line+i*band)}" width="${ww}" height="${f1(band)}"/></clipPath><g clip-path="url(#cl-${k}${i})">${food(id,x+7,line+i*band,ww,band,seed+i*5)}</g>`).join("") + `</g>`;
+  const gg = g.lastElementChild;
+  gg.animate([{transform:"scaleY(0)",opacity:.3},{transform:"scaleY(1)",opacity:1}],{duration:matchMedia("(prefers-reduced-motion:reduce)").matches?0:700,easing:"cubic-bezier(.2,.7,.2,1)"});
+};
+const drawCups = (cups) => {
+  $("cupsG").innerHTML = [0,1,2].map(i => {
+    const c = cups[i], cx = 232 + i*62, cy = 115, r = c ? 7 + c.ml*2.2 : 0;
+    return `<circle cx="${cx}" cy="${cy}" r="26" fill="#7f8e58" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="23" fill="url(#steel)" stroke="#9aa1a6"/><circle cx="${cx}" cy="${cy}" r="18" fill="#e9ecee"/>${c ? `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${c.col}"/>` : ""}`;
+  }).join("");
+};
+
+/* ---------- builder ---------- */
+const icon = id => `<svg viewBox="0 0 80 80" aria-hidden="true"><clipPath id="ic-${id}"><circle cx="40" cy="40" r="34"/></clipPath><circle cx="40" cy="43" r="35" fill="#000" opacity=".12"/><g clip-path="url(#ic-${id})">${food(id,4,4,72,72,seedOf(id))}</g><circle cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+const renderOpts = () => {
+  $("o-c").innerHTML = C.map(o => `<button class="opt" data-k="c" data-id="${o.id}" aria-pressed="${st.c===o.id}">${icon(o.id)}${esc(nm(o))}</button>`).join("");
+  $("o-p").innerHTML = P.map(o => `<button class="opt" data-k="p" data-id="${o.id}" aria-pressed="${st.p===o.id}">${icon(o.id)}${esc(nm(o))}</button>`).join("");
+  $("o-v").innerHTML = V.map(o => `<button class="opt" data-k="v" data-id="${o.id}" aria-pressed="${st.v.includes(o.id)}">${icon(o.id)}${esc(nm(o))}</button>`).join("");
+  const used = Object.keys(st.s).length;
+  const chosen = Object.keys(st.s);
+  $("o-s").innerHTML = `<div class="chosen">${chosen.length ? chosen.map(id => { const o = SA.find(x=>x.id===id), ml = st.s[id]; return `<div class="sauce"><label><span class="dot" style="background:${o.col}"></span><span>${esc(nm(o))}${o.salty?`<small class="salt-tag">${lang==="zh"?"咸":"salty"}</small>`:""}</span></label><div class="stp"><button data-sid="${o.id}" data-d="-1" aria-label="less">−</button><output>${ml} mL</output><button data-sid="${o.id}" data-d="1" aria-label="more" ${ml>=5?"disabled":""}>+</button></div></div>`; }).join("") : `<p class="hint">${esc(t("sHint"))}</p>`}</div>
+  <p class="hint">${esc(t(chosen.length>=3?"sFull":"sPick"))}</p>
+  <div class="schips">${SA.map(o => `<button class="schip" data-add="${o.id}" aria-pressed="${!!st.s[o.id]}" ${!st.s[o.id] && chosen.length>=3 ? "disabled" : ""}><span class="dot" style="background:${o.col}"></span>${esc(nm(o))}${o.salty?" *":""}</button>`).join("")}</div>
+  <p class="hint">${esc(t("sStar"))}</p>`;
+};
+const renderBuild = (anim) => {
+  const c = C.find(o=>o.id===st.c), p = P.find(o=>o.id===st.p), vs = st.v.map(id=>V.find(o=>o.id===id));
+  const cups = Object.entries(st.s).map(([id,ml]) => ({...SA.find(o=>o.id===id), ml}));
+  if (anim !== false) { fillTo("c",[c.id],3); fillTo("p",[p.id],9); fillTo("v",vs.map(v=>v.id),17); }
+  drawCups(cups);
+  const lo = x => lang==="en" ? x.toLowerCase() : x;
+  const vName = vs.map(nm).join(lang==="zh"?"和":" and ");
+  $("sum").innerHTML = [[t("sumC"),nm(c)+" · 200 mL"],[t("sumP"),nm(p)+" · 200 mL"],[t("sumV"),vName+" · 400 mL"]].map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
+  const sml = cups.filter(x=>x.salty).reduce((a,x)=>a+x.ml,0), mg = mgOf(sml);
+  $("mBar").style.width = Math.min(100, mg/2000*100) + "%";
+  $("mTxt").innerHTML = sml ? `${esc(t("mA"))} <b>${mg}</b> ${esc(t("mB"))}` : esc(t("mNone"));
+  const fill = s => s.replace("{p}",lo(nm(p))).replace("{v}",lo(vName)).replace("{c}",lo(nm(c))).replace("{cue}",L(p.cue));
+  $("hT").textContent = `${t("hT")} · ${t(p.m)}`;
+  const steps = [fill(L(c.cooked?COOKNOTE:RAWNOTE)), ...L(STEPS[p.m]).map(fill)];
+  $("hS").innerHTML = steps.map(s=>`<li>${esc(s)}</li>`).join("");
+  const exact = R.find(r => MATCH[r.id] && MATCH[r.id][0]===st.c && MATCH[r.id][1]===st.p);
+  const near = exact || R.find(r => MATCH[r.id] && MATCH[r.id][1]===st.p);
+  $("match").innerHTML = near ? `${esc(t(exact?"matchA":"matchB"))} <a href="#${near.id}">${esc(L(near.name))}</a>` : "";
+};
+document.querySelector(".build").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k === "c") st.c = b.dataset.id;
+  else if (b.dataset.k === "p") st.p = b.dataset.id;
+  else if (b.dataset.k === "v") { const id=b.dataset.id, i=st.v.indexOf(id); if (i>=0) { if (st.v.length>1) st.v.splice(i,1); } else { st.v.push(id); if (st.v.length>2) st.v.shift(); } }
+  else if (b.dataset.add) { const id=b.dataset.add; if (st.s[id]) delete st.s[id]; else if (Object.keys(st.s).length<3) st.s[id] = /oil|olive|sesame/.test(id) ? 5 : 3; renderOpts(); renderBuild(false); return; }
+  else if (b.dataset.sid) { const id=b.dataset.sid, d=+b.dataset.d, cur=st.s[id]||0, nx=Math.max(0,Math.min(5,cur+d)); if (nx) st.s[id]=nx; else delete st.s[id]; renderOpts(); renderBuild(false); return; }
+  else return;
+  renderOpts(); renderBuild();
+});
+
+/* ---------- recipes ---------- */
+const metaOf = r => { const sml = r.cups.reduce((a,c)=>a+(c&&SALTY.includes(c[0])?c[2]:0),0); return {sml, mg: mgOf(sml)}; };
+const renderGrid = () => {
+  const ms = ["all","wok","air","steam","pot"];
+  $("ftabs").innerHTML = ms.map(m=>`<button data-m="${m}" aria-pressed="${m===fm}">${esc(t(m))}</button>`).join("");
+  $("grid").innerHTML = R.filter(r=>fm==="all"||r.m===fm).map(r => { const {mg} = metaOf(r); return `<a class="rc" href="#${r.id}">${plate(r,r.id)}<h3>${esc(L(r.name))}</h3><div class="m"><span>${esc(t(r.m))}</span><span>${r.min} ${esc(t("min"))}</span><span>${esc(t("sod"))} ${mg} mg</span></div><div class="split"><i style="flex:1;background:${r.cc}"></i><i style="flex:1;background:${r.pc}"></i><i style="flex:2;background:${r.vc}"></i></div><div class="lgd"><span>${esc(t("carbs"))} 1</span><span>${esc(t("protein"))} 1</span><span>${esc(t("veg"))} 2</span></div></a>`; }).join("");
+  $("nRec").textContent = R.length;
+};
+$("ftabs").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; fm=b.dataset.m; renderGrid(); });
+
+let openId = null, lastFocus = null;
+const openDetail = id => {
+  const r = R.find(x=>x.id===id); if (!r) return;
+  openId = id; lastFocus = document.activeElement;
+  $("d-plate").innerHTML = plate(r,"d"+r.id);
+  $("d-name").textContent = L(r.name);
+  const {mg} = metaOf(r);
+  $("d-meta").textContent = `${L(r.method)} · ${r.min} ${t("min")} · ${t("serves")} · ${t("sod")} ${mg} mg`;
+  const rows = [["200 mL",t("carbs"),r.c,r.ch],["200 mL",t("protein"),r.p,r.ph],["400 mL",t("veg"),r.v,r.vh]];
+  $("d-boxes").innerHTML = rows.map(x=>`<div class="row"><b>${x[0]}<small>${esc(x[1])}</small></b><div>${esc(L(x[2]))}<span>${esc(L(x[3]))}</span></div></div>`).join("");
+  $("d-cups").innerHTML = r.cups.map(c=>c?`<div class="cup"><b>${c[2]} mL</b>${esc(lang==="zh"?c[1]:c[0])}</div>`:`<div class="cup"><b>–</b>${esc(t("empty"))}</div>`).join("");
+  $("d-extra").textContent = L(r.extra);
+  $("d-steps").innerHTML = L(r.steps).map(s=>`<li><span>${esc(s)}</span></li>`).join("");
+  $("ov").hidden = false; document.body.style.overflow = "hidden"; $("x").focus();
+};
+const closeDetail = () => { if (openId===null) return; openId=null; $("ov").hidden = true; document.body.style.overflow = ""; try { history.replaceState(null,"","#recipes"); } catch (e) {} if (lastFocus) lastFocus.focus(); };
+$("x").addEventListener("click", closeDetail);
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closeDetail(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+const route = () => { const id = location.hash.slice(1); if (R.some(r=>r.id===id)) openDetail(id); else if (openId) closeDetail(); };
+addEventListener("hashchange", route);
+
+/* ---------- sauce meter ---------- */
+const renderSalt = () => {
+  const v = +$("sl").value, mg = Math.round(v*500), pct = Math.round(mg/2000*100);
+  $("tbs").innerHTML = [1,2,3,4,5].map(i=>`<i class="${i<=Math.ceil(v)?"":"off"}" style="--h:${i<=Math.floor(v)?90:(i===Math.ceil(v)&&v%1?50:90)}px"></i>`).join("");
+  $("sI").style.width = Math.min(100,pct) + "%";
+  $("sI").style.background = pct>=100 ? "#c2410c" : "";
+  $("sR").textContent = `${v} ${t("sR1")} ${mg.toLocaleString("en")} ${t("sR2")} ${pct}% ${t("sR3")}`;
+};
+$("sl").addEventListener("input", renderSalt);
+
+
+/* ---------- my week + shopping list ---------- */
+let week = [];
+try { week = JSON.parse(localStorage.getItem("ppb-week") || "[]"); if (!Array.isArray(week)) week = []; } catch (e) { week = []; }
+const saveWeek = () => { try { localStorage.setItem("ppb-week", JSON.stringify(week)); } catch (e) {} };
+const itemName = it => {
+  if (it.t === "r") { const r = R.find(x=>x.id===it.id); return r ? L(r.name) : "?"; }
+  const c = C.find(o=>o.id===it.c), p = P.find(o=>o.id===it.p);
+  return `${t("myBox")}: ${nm(c)} + ${nm(p)} + ${it.v.map(id=>nm(V.find(o=>o.id===id))).join(" + ")}`;
+};
+const itemSub = it => {
+  if (it.t === "r") { const r = R.find(x=>x.id===it.id); return r ? `${L(r.method)} · ${r.min} ${t("min")}` : ""; }
+  return t(P.find(o=>o.id===it.p).m);
+};
+const shopping = () => {
+  const g = {c:new Map(), p:new Map(), v:new Map(), s:new Map(), x:new Set()};
+  const add = (m,k,ml) => m.set(k,(m.get(k)||0)+ml);
+  for (const it of week) {
+    if (it.t === "r") {
+      const r = R.find(x=>x.id===it.id); if (!r) continue;
+      const mk = MATCH[r.id] || [];
+      const cO = C.find(o=>o.id===mk[0]), pO = P.find(o=>o.id===mk[1]);
+      add(g.c, cO ? nm(cO) : L(r.c), 200); add(g.p, pO ? nm(pO) : L(r.p), 200);
+      const vs = L(r.v).split(" + ").map(x => x.charAt(0).toUpperCase() + x.slice(1));
+      vs.forEach(x => add(g.v, x, 400/vs.length));
+      r.cups.forEach(c=>{ if (c) add(g.s, lang==="zh"?c[1]:c[0], c[2]); });
+      const ex = L(r.extra); const m = ex.match(/^(Also:|另备：)\s*(.*)$/); if (m) g.x.add(m[2]);
+    } else {
+      add(g.c,nm(C.find(o=>o.id===it.c)),200); add(g.p,nm(P.find(o=>o.id===it.p)),200);
+      it.v.forEach(id=>add(g.v,nm(V.find(o=>o.id===id)),400/it.v.length));
+      Object.entries(it.s).forEach(([id,ml])=>add(g.s,nm(SA.find(o=>o.id===id)),ml));
+    }
+  }
+  return g;
+};
+const qty = (ml, unitBox) => { const n = ml/unitBox; const b = Number.isInteger(n) ? n : n.toFixed(1); return `${ml} mL · ${b} ${t(n===1?"box":"boxes")}`; };
+const renderWeek = () => {
+  $("wCount").textContent = week.length ? `${week.length} ${t("wMeals")}` : "";
+  $("plan").innerHTML = week.length ? week.map((it,i)=>`<li><b>${i+1}</b><span>${esc(itemName(it))}<small>${esc(itemSub(it))}</small></span><button class="rm" data-i="${i}" aria-label="Remove">×</button></li>`).join("") : `<p class="empty">${esc(t("wEmpty"))}</p>`;
+  const g = shopping();
+  const sec = (title, m, fmt) => m.size ? `<h4>${esc(title)}</h4><ul>${[...m].map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(fmt(v))}</b></li>`).join("")}</ul>` : "";
+  $("shop").innerHTML = week.length ? sec(t("gC"),g.c,v=>qty(v,200)) + sec(t("gPr"),g.p,v=>qty(v,200)) + sec(t("gV"),g.v,v=>qty(v,400)) + sec(t("gS"),g.s,v=>`${v} mL`) + (g.x.size ? `<h4>${esc(t("gX"))}</h4><ul>${[...g.x].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul>` : "") : `<p class="empty">${esc(t("wEmpty"))}</p>`;
+  $("copy").disabled = $("clear").disabled = !week.length;
+};
+const shopText = () => {
+  const g = shopping(), out = [`${t("wShop")} (${week.length} ${t("wMeals")})`];
+  const sec = (title,m,fmt) => { if (m.size) { out.push("", title); m.forEach((v,k)=>out.push(`- ${k}: ${fmt(v)}`)); } };
+  sec(t("gC"),g.c,v=>qty(v,200)); sec(t("gPr"),g.p,v=>qty(v,200)); sec(t("gV"),g.v,v=>qty(v,400)); sec(t("gS"),g.s,v=>`${v} mL`);
+  if (g.x.size) { out.push("", t("gX")); g.x.forEach(x=>out.push(`- ${x}`)); }
+  return out.join("\n");
+};
+const flash = (btn, key) => { const old = btn.textContent; btn.textContent = t(key); setTimeout(()=>{ btn.textContent = old; }, 1400); };
+const addItem = (it, btn) => { week.push(it); if (week.length > 21) week.shift(); saveWeek(); renderWeek(); flash(btn, "added"); };
+$("addB").addEventListener("click", e => addItem({t:"b", c:st.c, p:st.p, v:[...st.v], s:{...st.s}}, e.currentTarget));
+$("addR").addEventListener("click", e => { if (openId) addItem({t:"r", id:openId}, e.currentTarget); });
+$("plan").addEventListener("click", e => { const b = e.target.closest(".rm"); if (!b) return; week.splice(+b.dataset.i,1); saveWeek(); renderWeek(); });
+$("clear").addEventListener("click", () => { week = []; saveWeek(); renderWeek(); $("copyBox").hidden = true; });
+$("copy").addEventListener("click", async e => {
+  const btn = e.currentTarget, txt = shopText();
+  try { await navigator.clipboard.writeText(txt); flash(btn, "copied"); $("copyBox").hidden = true; }
+  catch (err) { const box = $("copyBox"); box.hidden = false; box.value = txt; box.focus(); box.select(); flash(btn, "copyFail"); }
+});
+
+/* ---------- FAQ + feedback ---------- */
+const renderFaq = () => {
+  $("faqList").innerHTML = FAQ.map((f,i)=>`<details${i===0?" open":""}><summary>${esc(L(f.q))}</summary><p>${esc(L(f.a))}</p></details>`).join("");
+  $("fbBtn").innerHTML = LINKS.feedback ? `<a class="btn" href="${esc(LINKS.feedback)}" target="_blank" rel="noopener">${esc(t("fbGo"))}</a>` : `<p style="margin:0;font-weight:600">${esc(t("fbSoon"))}</p>`;
+};
+/* ---------- language + links ---------- */
+const renderStatic = () => {
+  document.documentElement.lang = lang==="zh" ? "zh-Hans" : "en";
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $("l-en").setAttribute("aria-pressed", lang==="en"); $("l-zh").setAttribute("aria-pressed", lang==="zh");
+  const keys = Object.keys(LINKS).filter(k=>LINKS[k] && k!=="feedback");
+  $("gbtns").innerHTML = keys.length ? keys.map((k,i)=>`<a class="btn${i?" ghost":""}" href="${esc(LINKS[k])}" target="_blank" rel="noopener">${esc(t(k))}</a>`).join("") : `<p style="margin:0">${esc(t("nolinks"))}</p>`;
+};
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  lang = b.dataset.lang; try { localStorage.setItem("ppb-lang", lang); } catch (err) {}
+  renderStatic(); renderOpts(); renderBuild(false); renderGrid(); renderSalt(); renderWeek(); renderFaq(); if (openId) openDetail(openId);
+});
+
+$("board").innerHTML = boardSVG();
+renderStatic(); renderOpts(); renderBuild(); renderGrid(); renderSalt(); renderWeek(); renderFaq(); route();
+}
+</script>
+</body>
+</html>
